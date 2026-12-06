@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. Versions follow [semantic versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-06
+
+### Added
+- Firefox package (`aai-instructor-report-firefox-vX.Y.Z.zip`), built from the same code with a Firefox manifest, ready to be signed on addons.mozilla.org.
+- Windows installer: detects Chrome, Edge, Brave, Opera and Vivaldi and opens the chosen browser's extensions page.
+- Installation guide for every supported browser.
+
 ## [1.1.0] - 2026-11-27
 
 ### Changed
