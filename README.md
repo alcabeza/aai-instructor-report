@@ -99,6 +99,6 @@ To test against the real portal, load `extension/` with **Load unpacked**, then 
 
 ## License
 
-[MIT](LICENSE) © 2026 Arnaud Alcabez. Bundled third-party code: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+[MIT](LICENSE) © 2026 IAMA. Bundled third-party code: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 This project is not affiliated with or endorsed by Amazon Web Services.
