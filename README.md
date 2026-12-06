@@ -1,6 +1,6 @@
 # AAI Instructor Report
 
-A Chrome extension that turns the **AWS AAI portal instructor dashboard** into a one-page visual report, in one click.
+A browser extension (Chrome, Edge, Brave, Opera, Vivaldi, Firefox) that turns the **AWS AAI portal instructor dashboard** into a one-page visual report, in one click.
 
 The instructor opens their *Technical Instructor* page on the AAI portal and clicks **📊 My AAI report**. The extension reads their own dashboard tabs (CSAT, progress, approved courses, certifications, providers) and opens a report in a new tab. Everything happens in the instructor's browser. Nothing is sent anywhere.
 
@@ -63,7 +63,7 @@ Full instructions: [docs/installation.md](docs/installation.md).
 ## Repository layout
 
 ```
-extension/            Chrome extension (Manifest V3), loaded as-is by Chrome
+extension/            browser extension (Manifest V3), loaded as-is by Chromium browsers; Firefox build in scripts/build.sh
   manifest.json
   content.js          reads the portal page, injects the button
   content.css         button style
@@ -99,6 +99,6 @@ To test against the real portal, load `extension/` with **Load unpacked**, then 
 
 ## License
 
-[MIT](LICENSE) © 2026 Arnaud Alcabez. Bundled third-party code: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+[MIT](LICENSE) © 2026 IAMA. Bundled third-party code: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 This project is not affiliated with or endorsed by Amazon Web Services.

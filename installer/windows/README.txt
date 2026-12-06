@@ -1,5 +1,7 @@
 AAI Instructor Report - Windows installation
 =============================================
+Works with Google Chrome, Microsoft Edge, Brave, Opera and Vivaldi.
+For Firefox, see docs/installation.md.
 
 1. Unzip this package (right-click > Extract All).
 2. Double-click Installer.bat.
@@ -15,5 +17,5 @@ AAI Instructor Report - Windows installation
 Update: run Installer.bat from the new version,
 then click "Reload" on the extension card.
 
-Uninstall: chrome://extensions > Remove, then delete
+Uninstall: chrome://extensions (or edge://, brave://...) > Remove, then delete
 the folder %LOCALAPPDATA%\AAIReport

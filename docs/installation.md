@@ -1,6 +1,15 @@
 # Installation
 
-The extension is not published on the Chrome Web Store. It is installed as an *unpacked extension*, which requires Chrome's **Developer mode**.
+The extension works in every Chromium-based browser (Google Chrome, Microsoft Edge, Brave, Opera, Vivaldi) and in Firefox.
+
+| Browser | Package | How |
+|---|---|---|
+| Chrome, Edge, Brave, Opera, Vivaldi (Windows) | `AAI-Report-Installer-vX.Y.Z.zip` | Windows installer, then *Load unpacked* |
+| Chrome, Edge, Brave, Opera, Vivaldi (macOS, Linux) | `aai-instructor-report-extension-vX.Y.Z.zip` | *Load unpacked* (manual install) |
+| Firefox (Windows, macOS, Linux) | `aai-instructor-report-firefox-vX.Y.Z.zip` | see [Firefox](#firefox) |
+| Safari (macOS) | not available yet | see [Safari](#safari) |
+
+The extension is not published on the browser stores. In Chromium browsers it is installed as an *unpacked extension*, which requires **Developer mode**. The extensions page is `chrome://extensions`, `edge://extensions`, `brave://extensions`, `opera://extensions` or `vivaldi://extensions` depending on the browser; the steps below say `chrome://extensions`.
 
 > Since Chrome 137, branded Chrome builds ignore the `--load-extension` command-line flag. A script therefore cannot install an unpacked extension silently: the **Load unpacked** click is always manual. The Windows installer automates everything else.
 
@@ -12,9 +21,9 @@ The extension is not published on the Chrome Web Store. It is installed as an *u
 3. The installer:
    - copies the extension to `%LOCALAPPDATA%\AAIReport\aai-bilan` (a permanent location);
    - puts that path in the clipboard;
-   - opens Chrome on `chrome://extensions` and File Explorer on the folder.
-4. In Chrome:
-   1. Turn on **Developer mode** (top right).
+   - detects Chrome, Edge, Brave, Opera and Vivaldi, asks which one to use if several are installed, and opens its extensions page, plus File Explorer on the folder.
+4. In the browser:
+   1. Turn on **Developer mode** (top right; in Edge, at the bottom of the left panel).
    2. Click **Load unpacked**.
    3. Click the address bar of the folder dialog, paste (`Ctrl+V`), press `Enter`, then **Select Folder**.
 5. Pin the extension: puzzle icon in the toolbar, then the pin next to **AAI Instructor Report**.
@@ -48,6 +57,19 @@ The extension ID stays the same as long as the folder path does not change, so t
 
 - At startup Chrome may show a banner about extensions in developer mode. This is expected for unpacked extensions; dismiss it.
 - On managed (corporate) machines, IT may block Developer mode. See below.
+
+## Firefox
+
+Firefox only installs extensions signed by Mozilla. The `aai-instructor-report-firefox-vX.Y.Z.zip` package is the same code with a manifest adapted to Firefox (Firefox 140 or later).
+
+- **Signed version (recommended):** the package is submitted to addons.mozilla.org as an *unlisted* add-on (self-distribution, free). Mozilla signs it automatically, usually within minutes, and returns an `.xpi` file. Instructors open the `.xpi` in Firefox and click **Add**. It is then permanent, and updates are installed the same way.
+- **Test without signing:** open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…** and select `manifest.json` in the unzipped folder. The add-on is removed when Firefox closes.
+
+At first use, if Firefox shows a puzzle icon or asks for access to `portal.aai.aws.training`, allow it: the extension only reads that site.
+
+## Safari
+
+Safari uses the same web-extension code, but it must be wrapped in a macOS app built with Xcode (`xcrun safari-web-extension-converter`) on a Mac, then signed with an Apple Developer account (paid yearly membership) to be distributed. This is not provided yet. Safari users can use the extension in Chrome, Edge or Firefox on their Mac.
 
 ## Corporate deployment
 
