@@ -4,12 +4,13 @@ The extension works in every Chromium-based browser (Google Chrome, Microsoft Ed
 
 | Browser | Package | How |
 |---|---|---|
-| Chrome, Edge, Brave, Opera, Vivaldi (Windows) | `AAI-Report-Installer-vX.Y.Z.zip` | Windows installer, then *Load unpacked* |
-| Chrome, Edge, Brave, Opera, Vivaldi (macOS, Linux) | `aai-instructor-report-extension-vX.Y.Z.zip` | *Load unpacked* (manual install) |
+| Microsoft Edge (Windows, macOS, Linux) | [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/aai-instructor-report/nknbnhheghkhicokfkgcehifdgoedagl) | **Get**, then **Add extension** (see [Microsoft Edge](#microsoft-edge)) |
+| Chrome, Brave, Opera, Vivaldi (Windows) | `AAI-Report-Installer-vX.Y.Z.zip` | Windows installer, then *Load unpacked* |
+| Chrome, Brave, Opera, Vivaldi (macOS, Linux) | `aai-instructor-report-extension-vX.Y.Z.zip` | *Load unpacked* (manual install) |
 | Firefox (Windows, macOS, Linux) | the signed `.xpi` file attached to the [latest release](https://github.com/alcabeza/aai-instructor-report/releases/latest) | open it in Firefox, then **Add** (see [Firefox](#firefox)) |
 | Safari (macOS) | not available yet | see [Safari](#safari) |
 
-The extension is not published on the browser stores. In Chromium browsers it is installed as an *unpacked extension*, which requires **Developer mode**. The extensions page is `chrome://extensions`, `edge://extensions`, `brave://extensions`, `opera://extensions` or `vivaldi://extensions` depending on the browser; the steps below say `chrome://extensions`.
+Except in Edge (store) and Firefox (signed file), the extension is installed as an *unpacked extension*, which requires **Developer mode**. The extensions page is `chrome://extensions`, `edge://extensions`, `brave://extensions`, `opera://extensions` or `vivaldi://extensions` depending on the browser; the steps below say `chrome://extensions`.
 
 > Since Chrome 137, branded Chrome builds ignore the `--load-extension` command-line flag. A script therefore cannot install an unpacked extension silently: the **Load unpacked** click is always manual. The Windows installer automates everything else.
 
@@ -57,6 +58,15 @@ The extension ID stays the same as long as the folder path does not change, so t
 
 - At startup Chrome may show a banner about extensions in developer mode. This is expected for unpacked extensions; dismiss it.
 - On managed (corporate) machines, IT may block Developer mode. See below.
+
+## Microsoft Edge
+
+The extension is published on Microsoft Edge Add-ons as a hidden listing: it does not appear in store searches and is reached by its link.
+
+1. Open [AAI Instructor Report on Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/aai-instructor-report/nknbnhheghkhicokfkgcehifdgoedagl) **in Edge**.
+2. Click **Get**, then **Add extension**.
+
+No Developer mode is needed, and Edge installs updates automatically. If you installed an unpacked copy before, remove it from `edge://extensions` first, so that only one *My AAI report* button appears.
 
 ## Firefox
 
