@@ -8,6 +8,8 @@ The instructor opens their *Technical Instructor* page on the AAI portal and cli
 
 *Preview generated from fictional data (`tests/preview/sample-data.js`).*
 
+**Languages:** English and Brazilian Portuguese. The report follows the browser language; a selector on the report switches between the two ([Portuguese preview](docs/images/report-desktop-pt.png)).
+
 ### On the portal
 
 The **📊 My AAI report** button is added at the bottom right of the portal's *Technical Instructor* page. Personal data is blurred.

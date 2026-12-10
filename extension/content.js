@@ -159,7 +159,7 @@
       if (res.expected !== null && res.rows.length < res.expected) warnings.push(`${tab}: read ${res.rows.length} of ${res.expected} rows`);
     };
 
-    await step('Delivery CSAT', 'Reading sessions…', async () => {
+    await step('Delivery CSAT', L('sessions'), async () => {
       const res = await readGrid('Instructor csat score');
       check('Delivery CSAT', res);
       data.sessions = res.rows.map((o) => ({
@@ -170,11 +170,11 @@
         responseRate: num(pick(o, 'Survey Response Rate'))
       })).filter((s) => s.course && s.endDate);
     });
-    await step('Progress', 'Reading indicators…', async () => {
+    await step('Progress', L('progress'), async () => {
       await waitFor(() => /Year to Date/i.test(mainText()), 6000);
       data.progress = readProgress();
     });
-    await step('Approved Courses', 'Reading approved courses…', async () => {
+    await step('Approved Courses', L('approved'), async () => {
       const res = await readGrid('Deliveries');
       check('Approved Courses', res);
       data.approved = res.rows.map((o) => ({
@@ -187,11 +187,11 @@
         domain: pick(o, 'Domain')
       })).filter((c) => c.course);
     });
-    await step('Ramping Courses', 'Reading ramping courses…', async () => {
+    await step('Ramping Courses', L('ramping'), async () => {
       const res = await readGrid('Course days');
       data.ramping = res.rows.map((o) => ({ course: pick(o, 'Course name'), days: num(pick(o, 'Course days')) })).filter((c) => c.course);
     });
-    await step('Certifications', 'Reading certifications…', async () => {
+    await step('Certifications', L('certs'), async () => {
       const res = await readGrid('Expiration Date');
       check('Certifications', res);
       data.certifications = res.rows.map((o) => ({
@@ -200,7 +200,7 @@
         expired: /yes|true|oui/i.test(pick(o, 'Expired'))
       })).filter((c) => c.name);
     });
-    await step('Providers', 'Reading providers…', async () => {
+    await step('Providers', L('providers'), async () => {
       const res = await readGrid('Training Provider');
       data.providers = res.rows.map((o) => pick(o, 'Training Provider')).filter(Boolean);
     });
@@ -208,6 +208,23 @@
     if (original) { try { await openTab(original); } catch (e) { /* not critical */ } }
     return data;
   }
+
+  // ---- Language (same choice as the report page) ----
+  let PT = /^pt/i.test(navigator.language || '');
+  const TXT = {
+    idle: ['📊 My AAI report', '📊 Meu relatório AAI'],
+    title: ['Reads your dashboard and opens a visual report in a new tab', 'Lê o seu painel e abre um relatório visual em uma nova aba'],
+    notPage: ['Open your "Technical Instructor" page on the AAI portal first.', 'Abra primeiro a sua página "Technical Instructor" no portal AAI.'],
+    opening: ['Opening report…', 'Abrindo o relatório…'],
+    failed: ['Failed: ', 'Falha: '],
+    sessions: ['Reading sessions…', 'Lendo as sessões…'],
+    progress: ['Reading indicators…', 'Lendo os indicadores…'],
+    approved: ['Reading approved courses…', 'Lendo os cursos aprovados…'],
+    ramping: ['Reading ramping courses…', 'Lendo os cursos em preparação…'],
+    certs: ['Reading certifications…', 'Lendo as certificações…'],
+    providers: ['Reading providers…', 'Lendo os provedores…']
+  };
+  const L = (k) => TXT[k][PT ? 1 : 0];
 
   // ---- Button ----
   let btn = null;
@@ -225,20 +242,20 @@
   async function run() {
     if (running) return;
     if (!isInstructorPage()) {
-      alert('Open your "Technical Instructor" page on the AAI portal first.');
+      alert(L('notPage'));
       return;
     }
     running = true;
     try {
       const data = await collectAll((label) => setBtn('busy', label));
       if (!data.sessions || !data.sessions.length) throw new Error('no sessions read from the Delivery CSAT tab');
-      setBtn('busy', 'Opening report…');
+      setBtn('busy', L('opening'));
       await chrome.runtime.sendMessage({ type: 'aai-open', data });
-      setBtn('idle', '📊 My AAI report');
+      setBtn('idle', L('idle'));
     } catch (e) {
       console.error('[Bilan AAI]', e);
-      setBtn('error', 'Failed: ' + e.message);
-      setTimeout(() => setBtn('idle', '📊 My AAI report'), 6000);
+      setBtn('error', L('failed') + e.message);
+      setTimeout(() => setBtn('idle', L('idle')), 6000);
     } finally {
       running = false;
     }
@@ -250,9 +267,9 @@
       btn = document.createElement('button');
       btn.id = 'aai-bilan-btn';
       btn.type = 'button';
-      btn.title = 'Reads your dashboard and opens a visual report in a new tab';
+      btn.title = L('title');
       btn.addEventListener('click', run);
-      setBtn('idle', '📊 My AAI report');
+      setBtn('idle', L('idle'));
       document.body.appendChild(btn);
     } else if (!show && btn && !running) {
       btn.remove();
@@ -261,6 +278,8 @@
   }
 
   setInterval(ensureButton, 1500);
+  // Language chosen on the report page, if any, then the button
+  chrome.storage.local.get('aaiLang').then(({ aaiLang }) => { if (aaiLang === 'en' || aaiLang === 'pt') PT = aaiLang === 'pt'; }).catch(() => {}).then(() => { if (btn && !running) setBtn('idle', L('idle')); });
   ensureButton();
 
   chrome.runtime.onMessage.addListener((msg) => {

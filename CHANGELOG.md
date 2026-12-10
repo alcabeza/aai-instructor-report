@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [semantic versioning](https://semver.org/).
 
+## [1.3.0] - 2026-12-10
+
+### Added
+- Brazilian Portuguese interface: report, portal button, extension name and description. The language follows the browser, and a language selector on the report switches between English and Português (Brasil); the choice is remembered and also applies to the portal button.
+- Numbers and dates formatted for the chosen language (for example 4,88 and 27 de novembro de 2026 in Portuguese).
+
 ## [1.2.0] - 2026-12-06
 
 ### Added

@@ -5,11 +5,14 @@
   const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
 
-  const fInt = d3.format(',d');
-  const fDec2 = d3.format('.2f');
+  const NUM = window.AAI_LANG === 'pt' ? d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['R$ ', ''] }) : d3;
+  const fInt = NUM.format(',d');
+  const fDec2 = NUM.format('.2f');
   const signed = (f) => (v) => (v > 0 ? '+' : '') + f(v);
-  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const fDate = (iso) => { if (!iso) return '—'; const [y, m, d] = iso.split('-').map(Number); return `${MONTHS[m - 1]} ${d}, ${y}`; };
+  const T = window.AAI_T; // texts in the report language (i18n.js)
+  const LANG = window.AAI_LANG;
+  const MONTHS = T.months;
+  const fDate = (iso) => { if (!iso) return '—'; const [y, m, d] = iso.split('-').map(Number); return T.date(MONTHS[m - 1], d, y); };
   const yearOf = (iso) => +String(iso).slice(0, 4);
   const mean = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
 
@@ -66,35 +69,37 @@
   }
   const isDiscovery = (c) => /^AWS Discovery Day/i.test(c.course);
   const plural = (n, one, many) => (n === 1 ? one : many);
+  const P = (n, k) => plural(n, T[k][0], T[k][1]);
 
   // ---------- Header ----------
   function renderHeader() {
     const p = DATA.profile || {};
-    $('name').textContent = p.name || 'AAI Instructor';
+    $('name').textContent = p.name || T.instructor;
     const provider = (DATA.providers || []).join(', ');
-    $('role').textContent = ['AWS Technical Instructor (AAI)', provider, [p.geo, p.region].filter(Boolean).join(' / ')].filter(Boolean).join(' · ');
+    $('role').textContent = [T.role, provider, [p.geo, p.region].filter(Boolean).join(' / ')].filter(Boolean).join(' · ');
     const tags = $('tags'); tags.replaceChildren();
     Object.entries(p.statuses || {}).filter(([, on]) => on).forEach(([k]) => tags.appendChild(el('span', 'aai-tag is-star', '★ ' + k)));
-    if (p.authorized) tags.appendChild(el('span', 'aai-tag', 'Authorized'));
+    if (p.authorized) tags.appendChild(el('span', 'aai-tag', T.authorized));
     if (p.type) tags.appendChild(el('span', 'aai-tag', p.type));
     const badges = ((DATA.progress || {}).badges || []).filter((b) => b.done).map((b) => b.name.replace(/ Badge$/i, ''));
-    if (badges.length) tags.appendChild(el('span', 'aai-tag', 'AI badges: ' + badges.join(' · ')));
+    if (badges.length) tags.appendChild(el('span', 'aai-tag', T.aiBadges + badges.join(' · ')));
 
     const w = $('warnings'); w.replaceChildren();
     (DATA.warnings || []).forEach((t) => w.appendChild(el('li', null, t)));
     w.hidden = !(DATA.warnings || []).length;
 
     const at = new Date(DATA.scrapedAt);
-    const when = at.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + ' at ' + at.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-    $('stamp').textContent = 'Data read on ' + when;
-    $('foot').textContent = 'Source: AWS AAI portal instructor dashboard, read on ' + when + '. Learner counts and scores for the most recent sessions may not be available yet. CSAT threshold to remain an instructor: ' + fDec2(CSAT_THRESHOLD) + '.';
+    const loc = T.locale;
+    const when = at.toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' }) + T.at + at.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' });
+    $('stamp').textContent = T.readOn + when;
+    $('foot').textContent = T.foot(when, fDec2(CSAT_THRESHOLD));
   }
 
   function officialFor(year) {
     const pr = DATA.progress || {};
     const cur = yearOf(DATA.scrapedAt);
-    if (year === cur && pr.ytd) return { now: pr.ytd, prev: pr.prev, label: 'year to date' };
-    if (year === cur - 1 && pr.prev) return { now: pr.prev, prev: null, label: 'full year' };
+    if (year === cur && pr.ytd) return { now: pr.ytd, prev: pr.prev, label: T.ytd };
+    if (year === cur - 1 && pr.prev) return { now: pr.prev, prev: null, label: T.fullYear };
     return null;
   }
 
@@ -105,14 +110,14 @@
     const soon = certStatus().filter((c) => c.daysLeft !== null && c.daysLeft >= 0 && c.daysLeft <= SOON_DAYS).length;
     const p = $('lede'); p.replaceChildren();
     const b = (t) => el('b', null, t);
-    p.append(`In ${YEAR}: `, b(fInt(s.sessions)), ` ${plural(s.sessions, 'session', 'sessions')}, `, b(fInt(s.students)), ` ${plural(s.students, 'learner', 'learners')} trained`);
+    p.append(T.inYear(YEAR), b(fInt(s.sessions)), ` ${P(s.sessions, 'session')}, `, b(fInt(s.students)), ` ${P(s.students, 'learnerTrained')}`);
     if (csat !== null && csat !== undefined) {
       const c = b(fDec2(csat)); c.style.color = csatColor(csat);
-      p.append(' and a CSAT of ', c, '/5');
+      p.append(T.andCsat, c, '/5');
     }
     p.append('. ');
-    if (soon) p.append(b(fInt(soon)), ` ${plural(soon, 'certification expires', 'certifications expire')} within the next 6 months.`);
-    else p.append('No certification expires within the next 6 months.');
+    if (soon) p.append(b(fInt(soon)), ` ${P(soon, 'certExpires')}`);
+    else p.append(T.noCertExpires);
   }
 
   // ---------- KPIs ----------
@@ -140,27 +145,27 @@
     const p = stats(sessionsOf(YEAR - 1));
     const hasPrev = p.sessions > 0;
     const off = officialFor(YEAR);
-    const vs = `vs ${YEAR - 1}`;
-    const thr = `Threshold ${fDec2(CSAT_THRESHOLD)}`;
-    $('kpi-title').textContent = off ? `${YEAR} indicators (${off.label})` + (off.prev ? ` vs ${YEAR - 1}` : '') : `${YEAR} indicators (computed from sessions)`;
+    const vs = T.vs(YEAR - 1);
+    const thr = T.threshold + ' ' + fDec2(CSAT_THRESHOLD);
+    $('kpi-title').textContent = off ? T.indicators(YEAR, off.label) + (off.prev ? ' ' + T.vs(YEAR - 1) : '') : T.indicators(YEAR, T.computed);
     if (off) {
       const d = (k) => (off.prev ? Math.round((off.now[k] - off.prev[k]) * 100) / 100 : null);
       box.append(
-        kpiCard({ label: 'Instructor CSAT', value: fDec2(off.now.csat), unit: ' /5', delta: d('csat'), fmt: signed(fDec2), deltaLabel: vs, tol: 0.05, color: csatColor(off.now.csat), note: thr }),
-        kpiCard({ label: 'Survey responses', value: fInt(off.now.responses), delta: d('responses'), fmt: signed(fInt), deltaLabel: vs }),
-        kpiCard({ label: 'Response rate', value: fInt(off.now.rate), unit: ' %', delta: d('rate'), fmt: signed(fInt), deltaLabel: 'pts ' + vs }),
-        kpiCard({ label: 'Delivery days', value: fInt(off.now.days), delta: d('days'), fmt: signed(fInt), deltaLabel: vs })
+        kpiCard({ label: T.k_csat, value: fDec2(off.now.csat), unit: ' /5', delta: d('csat'), fmt: signed(fDec2), deltaLabel: vs, tol: 0.05, color: csatColor(off.now.csat), note: thr }),
+        kpiCard({ label: T.k_resp, value: fInt(off.now.responses), delta: d('responses'), fmt: signed(fInt), deltaLabel: vs }),
+        kpiCard({ label: T.k_rate, value: fInt(off.now.rate), unit: ' %', delta: d('rate'), fmt: signed(fInt), deltaLabel: T.pts + vs }),
+        kpiCard({ label: T.k_days, value: fInt(off.now.days), delta: d('days'), fmt: signed(fInt), deltaLabel: vs })
       );
     } else {
       box.append(kpiCard({
-        label: 'Average session CSAT', value: s.csat !== null ? fDec2(s.csat) : '—', unit: ' /5',
+        label: T.k_avg, value: s.csat !== null ? fDec2(s.csat) : '—', unit: ' /5',
         delta: hasPrev && s.csat !== null && p.csat !== null ? s.csat - p.csat : null, fmt: signed(fDec2), deltaLabel: vs, tol: 0.05,
         color: s.csat !== null ? csatColor(s.csat) : null, note: thr
       }));
     }
     box.append(
-      kpiCard({ label: 'Sessions delivered', value: fInt(s.sessions), delta: hasPrev ? s.sessions - p.sessions : null, fmt: signed(fInt), deltaLabel: hasPrev ? vs : `${fInt(s.scored)} with a CSAT score` }),
-      kpiCard({ label: 'Learners trained', value: fInt(s.students), delta: hasPrev ? s.students - p.students : null, fmt: signed(fInt), deltaLabel: hasPrev ? vs : '' })
+      kpiCard({ label: T.k_sessions, value: fInt(s.sessions), delta: hasPrev ? s.sessions - p.sessions : null, fmt: signed(fInt), deltaLabel: hasPrev ? vs : T.withScore(fInt(s.scored)) }),
+      kpiCard({ label: T.k_learners, value: fInt(s.students), delta: hasPrev ? s.students - p.students : null, fmt: signed(fInt), deltaLabel: hasPrev ? vs : '' })
     );
   }
 
@@ -168,7 +173,7 @@
   function chartMonthly() {
     const box = $('chart-monthly'); box.replaceChildren();
     const list = sessionsOf(YEAR);
-    if (!list.length) return emptyMsg(box, 'No sessions this year.');
+    if (!list.length) return emptyMsg(box, T.noSessionsYear);
     const rows = d3.range(12).map((i) => {
       const rs = list.filter((s) => +s.endDate.slice(5, 7) === i + 1);
       return { m: i, sessions: rs.length, students: rs.reduce((a, s) => a + (s.students || 0), 0) };
@@ -176,7 +181,7 @@
     const W = box.clientWidth || 600, H = 240, mg = { t: 22, r: 4, b: 26, l: 4 };
     const x = d3.scaleBand().domain(d3.range(12)).range([mg.l, W - mg.r]).padding(0.28);
     const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.sessions) || 1]).range([H - mg.b, mg.t]);
-    const svg = d3.select(box).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', `Sessions per month in ${YEAR}`);
+    const svg = d3.select(box).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', T.ariaMonthly(YEAR));
     svg.append('line').attr('x1', mg.l).attr('x2', W - mg.r).attr('y1', H - mg.b).attr('y2', H - mg.b).style('stroke', css('--line'));
     const tip = tooltip(box);
     const g = svg.selectAll('g').data(rows).join('g');
@@ -184,28 +189,28 @@
     g.filter((r) => r.sessions > 0).append('text').attr('class', 'is-strong').attr('text-anchor', 'middle').attr('x', (r) => x(r.m) + x.bandwidth() / 2).attr('y', (r) => y(r.sessions) - 6).text((r) => r.sessions);
     g.append('text').attr('text-anchor', 'middle').attr('x', (r) => x(r.m) + x.bandwidth() / 2).attr('y', H - 8).text((r) => (W < 460 ? MONTHS[r.m][0] : MONTHS[r.m]));
     g.append('rect').attr('x', (r) => x(r.m) - (x.step() - x.bandwidth()) / 2).attr('width', x.step()).attr('y', mg.t).attr('height', H - mg.t - mg.b).style('fill', 'transparent')
-      .on('pointermove', (ev, r) => tip.show(ev, `${MONTHS[r.m]} ${YEAR}`, [['Sessions', String(r.sessions)], ['Learners', String(r.students)]]))
+      .on('pointermove', (ev, r) => tip.show(ev, `${MONTHS[r.m]} ${YEAR}`, [[T.sessions, String(r.sessions)], [T.learners, String(r.students)]]))
       .on('pointerleave', () => tip.hide());
   }
 
   function chartDots() {
     const box = $('chart-dots'); box.replaceChildren();
     const rows = sessionsOf(YEAR).filter((s) => s.csat !== null).map((s) => ({ ...s, t: Date.parse(s.endDate + 'T00:00:00Z') }));
-    if (!rows.length) return emptyMsg(box, 'No rated sessions this year.');
+    if (!rows.length) return emptyMsg(box, T.noRated);
     const W = box.clientWidth || 600, H = 250, mg = { t: 14, r: 12, b: 26, l: 34 };
     const minC = Math.min(3.9, d3.min(rows, (r) => r.csat) - 0.1);
     const x = d3.scaleUtc().domain([Date.UTC(YEAR, 0, 1), Date.UTC(YEAR, 11, 31)]).range([mg.l, W - mg.r]);
     const y = d3.scaleLinear().domain([minC, 5.08]).range([H - mg.b, mg.t]);
     const r = d3.scaleSqrt().domain([0, d3.max(rows, (q) => q.students || 0) || 1]).range([3, 10]);
     const svg = d3.select(box).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
-      .attr('aria-label', `CSAT score of each rated session in ${YEAR}, with the ${fDec2(CSAT_THRESHOLD)} threshold`);
+      .attr('aria-label', T.ariaDots(YEAR, fDec2(CSAT_THRESHOLD)));
 
     // zone under the threshold
     svg.append('rect').attr('x', mg.l).attr('width', W - mg.l - mg.r).attr('y', y(CSAT_THRESHOLD)).attr('height', y(minC) - y(CSAT_THRESHOLD))
       .style('fill', css('--bad')).style('fill-opacity', 0.06);
     y.ticks(4).filter((v) => v >= minC && Math.abs(v - CSAT_THRESHOLD) > 0.08).forEach((v) => {
       svg.append('line').attr('x1', mg.l).attr('x2', W - mg.r).attr('y1', y(v)).attr('y2', y(v)).style('stroke', css('--grid'));
-      svg.append('text').attr('x', mg.l - 6).attr('y', y(v) + 4).attr('text-anchor', 'end').text(d3.format('.1f')(v));
+      svg.append('text').attr('x', mg.l - 6).attr('y', y(v) + 4).attr('text-anchor', 'end').text(NUM.format('.1f')(v));
     });
     // threshold line
     svg.append('line').attr('x1', mg.l).attr('x2', W - mg.r).attr('y1', y(CSAT_THRESHOLD)).attr('y2', y(CSAT_THRESHOLD))
@@ -219,11 +224,11 @@
       .attr('cx', (q) => x(q.t)).attr('cy', (q) => y(q.csat)).attr('r', (q) => r(q.students || 0))
       .style('fill', (q) => csatColor(q.csat)).style('fill-opacity', 0.8)
       .style('stroke', css('--panel')).style('stroke-width', 1)
-      .on('pointermove', (ev, q) => tip.show(ev, q.course, [['End', fDate(q.endDate)], ['CSAT', fDec2(q.csat) + (q.csat < CSAT_THRESHOLD ? ' (below threshold)' : '')], ['Learners', q.students ? String(q.students) : 'n/a'], ['Response rate', q.responseRate !== null ? q.responseRate + ' %' : 'n/a']]))
+      .on('pointermove', (ev, q) => tip.show(ev, q.course, [[T.end, fDate(q.endDate)], ['CSAT', fDec2(q.csat) + (q.csat < CSAT_THRESHOLD ? T.below : '')], [T.learners, q.students ? String(q.students) : T.na], [T.k_rate, q.responseRate !== null ? q.responseRate + ' %' : T.na]]))
       .on('pointerleave', () => tip.hide());
     // threshold caption drawn last, with a halo, so dots never hide it
     svg.append('text').attr('x', W - mg.r - 4).attr('y', y(CSAT_THRESHOLD) - 6).attr('text-anchor', 'end').attr('class', 'is-threshold is-halo')
-      .text(W < 460 ? 'Instructor threshold' : 'Minimum to remain instructor');
+      .text(W < 460 ? T.thrShort : T.thrLong);
   }
 
   const shortName = (s) => String(s).replace(/\s*\(formerly[^)]*\)/i, '');
@@ -236,24 +241,24 @@
 
   function chartCourses() {
     const box = $('chart-courses'); box.replaceChildren();
-    $('courses-title').textContent = `Courses delivered in ${YEAR}`;
+    $('courses-title').textContent = T.coursesIn(YEAR);
     const g0 = d3.group(sessionsOf(YEAR), (s) => s.course);
     const rows = [...g0].map(([course, ss]) => ({ course, ...stats(ss) })).sort((a, b) => b.sessions - a.sessions || b.students - a.students);
-    if (!rows.length) return emptyMsg(box, 'No sessions this year.');
+    if (!rows.length) return emptyMsg(box, T.noSessionsYear);
     const W = box.clientWidth || 600, rowH = 40;
     const H = rows.length * rowH + 4;
     const x = d3.scaleLinear().domain([0, d3.max(rows, (q) => q.sessions)]).range([0, W]);
-    const svg = d3.select(box).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', `Sessions per course in ${YEAR}`);
+    const svg = d3.select(box).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', T.ariaCourses(YEAR));
     const tip = tooltip(box);
     const g = svg.selectAll('g').data(rows).join('g').attr('transform', (q, i) => `translate(0,${i * rowH + 2})`);
     const names = g.append('text').attr('class', 'is-strong').attr('y', 13).text((q) => shortName(q.course));
     const right = g.append('text').attr('x', W).attr('y', 13).attr('text-anchor', 'end');
-    right.append('tspan').text((q) => `${q.sessions} ${plural(q.sessions, 'session', 'sessions')} · `);
-    right.append('tspan').style('fill', (q) => csatColor(q.csat)).style('font-weight', 600).text((q) => (q.csat !== null ? 'CSAT ' + fDec2(q.csat) : 'no score'));
+    right.append('tspan').text((q) => `${q.sessions} ${P(q.sessions, 'session')} · `);
+    right.append('tspan').style('fill', (q) => csatColor(q.csat)).style('font-weight', 600).text((q) => (q.csat !== null ? 'CSAT ' + fDec2(q.csat) : T.noScore));
     g.append('rect').attr('y', 19).attr('height', 10).attr('rx', 3).attr('width', W).style('fill', css('--grid'));
     g.append('rect').attr('y', 19).attr('height', 10).attr('rx', 3).attr('width', (q) => Math.max(2, x(q.sessions))).style('fill', (q) => csatColor(q.csat));
     g.append('rect').attr('width', W).attr('height', rowH).style('fill', 'transparent')
-      .on('pointermove', (ev, q) => tip.show(ev, shortName(q.course), [['Sessions', String(q.sessions)], ['Learners', String(q.students)], ['Average CSAT', q.csat !== null ? fDec2(q.csat) : 'n/a']]))
+      .on('pointermove', (ev, q) => tip.show(ev, shortName(q.course), [[T.sessions, String(q.sessions)], [T.learners, String(q.students)], [T.avgCsat, q.csat !== null ? fDec2(q.csat) : T.na]]))
       .on('pointerleave', () => tip.hide());
     fitText(names, W * 0.58);
   }
@@ -262,11 +267,11 @@
     const box = $('chart-years'); box.replaceChildren();
     const g0 = d3.group(DATA.sessions || [], (s) => yearOf(s.endDate));
     const rows = [...g0].map(([y, ss]) => ({ y, ...stats(ss) })).sort((a, b) => a.y - b.y);
-    if (!rows.length) return emptyMsg(box, 'No sessions.');
+    if (!rows.length) return emptyMsg(box, T.noSessions);
     const W = box.clientWidth || 600, H = 240, mg = { t: 22, r: 4, b: 26, l: 4 };
     const x = d3.scaleBand().domain(rows.map((r) => r.y)).range([mg.l, W - mg.r]).padding(0.35);
     const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.sessions)]).range([H - mg.b, mg.t]);
-    const svg = d3.select(box).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Sessions per year');
+    const svg = d3.select(box).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', T.ariaYears);
     svg.append('line').attr('x1', mg.l).attr('x2', W - mg.r).attr('y1', H - mg.b).attr('y2', H - mg.b).style('stroke', css('--line'));
     const tip = tooltip(box);
     const g = svg.selectAll('g').data(rows).join('g');
@@ -275,7 +280,7 @@
     g.append('text').attr('class', 'is-strong').attr('text-anchor', 'middle').attr('x', (r) => x(r.y) + x.bandwidth() / 2).attr('y', (r) => y(r.sessions) - 6).text((r) => r.sessions);
     g.append('text').attr('text-anchor', 'middle').attr('x', (r) => x(r.y) + x.bandwidth() / 2).attr('y', H - 8).text((r) => r.y);
     g.append('rect').attr('x', (r) => x(r.y) - (x.step() - x.bandwidth()) / 2).attr('width', x.step()).attr('y', mg.t).attr('height', H - mg.t - mg.b).style('fill', 'transparent')
-      .on('pointermove', (ev, r) => tip.show(ev, String(r.y), [['Sessions', String(r.sessions)], ['Learners', fInt(r.students)], ['Average CSAT', r.csat !== null ? fDec2(r.csat) + ` (${r.scored} rated)` : 'no score']]))
+      .on('pointermove', (ev, r) => tip.show(ev, String(r.y), [[T.sessions, String(r.sessions)], [T.learners, fInt(r.students)], [T.avgCsat, r.csat !== null ? fDec2(r.csat) + T.rated(r.scored) : T.noScore]]))
       .on('pointerleave', () => tip.hide());
   }
 
@@ -283,13 +288,13 @@
   function renderCerts() {
     const tb = $('certs'); tb.replaceChildren();
     const list = certStatus();
-    if (!list.length) { const tr = el('tr'); const td = el('td', null, 'No certifications found.'); td.colSpan = 3; tr.appendChild(td); tb.appendChild(tr); return; }
+    if (!list.length) { const tr = el('tr'); const td = el('td', null, T.noCerts); td.colSpan = 3; tr.appendChild(td); tb.appendChild(tr); return; }
     list.forEach((c) => {
       const tr = el('tr');
       tr.appendChild(el('td', null, c.name.replace(/^AWS Certified /, '')));
       tr.appendChild(el('td', 'is-date', fDate(c.expires)));
       const td = el('td', 'aai-num');
-      const pill = el('span', 'aai-pill', c.daysLeft === null ? '—' : c.daysLeft < 0 ? 'expired' : fInt(c.daysLeft));
+      const pill = el('span', 'aai-pill', c.daysLeft === null ? '—' : c.daysLeft < 0 ? T.expired : fInt(c.daysLeft));
       pill.style.color = c.daysLeft !== null && c.daysLeft <= SOON_DAYS ? css('--warn') : css('--muted');
       td.appendChild(pill); tr.appendChild(td); tb.appendChild(tr);
     });
@@ -298,13 +303,13 @@
   function renderBadges() {
     const box = $('badges'); box.replaceChildren();
     const list = (DATA.progress || {}).badges || [];
-    if (!list.length) return box.appendChild(el('div', 'aai-empty', 'No badges found in the Progress tab.'));
+    if (!list.length) return box.appendChild(el('div', 'aai-empty', T.noBadges));
     list.forEach((b) => {
       const row = el('div', 'aai-badge');
       row.appendChild(el('span', 'mark ' + (b.done ? 'is-done' : 'is-todo'), b.done ? '✓' : '○'));
       const txt = el('div');
       const left = b.items.filter((i) => !i.done).length;
-      txt.appendChild(el('strong', null, b.name.replace(/ Badge$/i, '') + (b.done ? '' : ` — ${left} ${plural(left, 'prerequisite', 'prerequisites')} left`)));
+      txt.appendChild(el('strong', null, b.name.replace(/ Badge$/i, '') + (b.done ? '' : ` — ${left} ${P(left, 'prereqLeft')}`)));
       txt.appendChild(el('span', 'items', b.items.map((i) => (i.done ? '' : '○ ') + i.text.replace(/^(Certification|Course|Badge):\s*/i, '')).join(' · ')));
       row.appendChild(txt); box.appendChild(row);
     });
@@ -316,17 +321,17 @@
     const disc = all.length - main.length;
     const delivered = main.filter((c) => c.deliveries > 0).length;
     const never = main.filter((c) => !(c.deliveries > 0));
-    $('catalog-sub').textContent = `${fInt(main.length)} approved courses` + (disc ? ` (excluding ${fInt(disc)} "Discovery Day" ${plural(disc, 'format', 'formats')})` : '') + '. The most recent approvals are still to be delivered for the first time.';
+    $('catalog-sub').textContent = T.approved(fInt(main.length)) + (disc ? T.excluding(fInt(disc), P(disc, 'format')) : '') + T.recent;
 
     const box = $('chart-split'); box.replaceChildren();
     if (main.length) {
       const W = box.clientWidth || 600, H = 56, total = main.length;
-      const svg = d3.select(box).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', `${delivered} courses already delivered, ${never.length} never delivered`);
+      const svg = d3.select(box).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', T.ariaSplit(delivered, never.length));
       const w1 = (W * delivered) / total;
       svg.append('rect').attr('y', 24).attr('width', w1).attr('height', 14).attr('rx', 3).style('fill', css('--series'));
       svg.append('rect').attr('x', w1 + 2).attr('y', 24).attr('width', Math.max(0, W - w1 - 2)).attr('height', 14).attr('rx', 3).style('fill', css('--grid'));
-      svg.append('text').attr('class', 'is-strong').attr('y', 14).text(`${delivered} already delivered`);
-      svg.append('text').attr('class', 'is-strong').attr('x', W).attr('y', 14).attr('text-anchor', 'end').text(`${never.length} never delivered`);
+      svg.append('text').attr('class', 'is-strong').attr('y', 14).text(T.already(delivered));
+      svg.append('text').attr('class', 'is-strong').attr('x', W).attr('y', 14).attr('text-anchor', 'end').text(T.never(never.length));
     }
     const tb = $('never'); tb.replaceChildren();
     never.sort((a, b) => String(b.greenlit || '').localeCompare(String(a.greenlit || ''))).forEach((c) => {
@@ -335,13 +340,13 @@
       tr.appendChild(el('td', 'aai-num', fDate(c.greenlit)));
       tb.appendChild(tr);
     });
-    if (!never.length) { const tr = el('tr'); const td = el('td', null, 'Every approved course has been delivered at least once.'); td.colSpan = 2; tr.appendChild(td); tb.appendChild(tr); }
+    if (!never.length) { const tr = el('tr'); const td = el('td', null, T.allDelivered); td.colSpan = 2; tr.appendChild(td); tb.appendChild(tr); }
   }
 
   // ---------- Assembly ----------
   function drawCharts() { chartMonthly(); chartDots(); chartCourses(); chartYears(); renderCatalog(); }
   function render() { renderLede(); renderKpis(); renderCerts(); renderBadges(); drawCharts(); }
-  const setTitle = () => { document.title = `AAI Report ${YEAR} — ${(DATA.profile || {}).name || ''}`; };
+  const setTitle = () => { document.title = `${T.reportTitle} ${YEAR} — ${(DATA.profile || {}).name || ''}`; };
 
   function init(data) {
     DATA = data;
@@ -363,6 +368,13 @@
     window.addEventListener('afterprint', drawCharts);
     if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
   }
+
+  // Static texts of the page and language switch
+  document.documentElement.lang = LANG === 'pt' ? 'pt-BR' : 'en';
+  document.querySelectorAll('[data-i]').forEach((n) => { n.textContent = T.html[n.getAttribute('data-i')]; });
+  document.querySelectorAll('[data-i-html]').forEach((n) => { n.replaceChildren(...T.htmlRich[n.getAttribute('data-i-html')]()); });
+  const ls = $('lang'); ls.value = LANG;
+  ls.addEventListener('change', () => { try { localStorage.setItem('aaiLang', ls.value); } catch (e) { /* ignore */ } chrome.storage.local.set({ aaiLang: ls.value }); location.reload(); });
 
   $('btn-print').addEventListener('click', () => window.print());
   $('btn-json').addEventListener('click', () => {
