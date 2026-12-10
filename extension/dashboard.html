@@ -9,18 +9,21 @@
 <body>
 <div class="aai" id="app">
   <div class="aai-toolbar">
-    <label class="aai-year">Year
+    <label class="aai-year"><span data-i="year">Year</span>
       <select id="year" aria-label="Year shown"></select>
+    </label>
+    <label class="aai-year"><span data-i="lang">Language</span>
+      <select id="lang" aria-label="Language"><option value="en">English</option><option value="pt">Português (Brasil)</option></select>
     </label>
     <span class="aai-stamp" id="stamp"></span>
     <span class="aai-spacer"></span>
-    <button type="button" id="btn-json" class="aai-btn">Export data (JSON)</button>
-    <button type="button" id="btn-print" class="aai-btn is-primary">Print / PDF</button>
+    <button type="button" id="btn-json" class="aai-btn" data-i="json">Export data (JSON)</button>
+    <button type="button" id="btn-print" class="aai-btn is-primary" data-i="print">Print / PDF</button>
   </div>
 
   <div id="empty" class="aai-card" hidden>
-    <h2>No report yet</h2>
-    <p>Open your <strong>Technical Instructor</strong> page on the AAI portal, then click the <strong>📊 My AAI report</strong> button at the bottom right.</p>
+    <h2 data-i="emptyH">No report yet</h2>
+    <p data-i-html="emptyP">Open your <strong>Technical Instructor</strong> page on the AAI portal, then click the <strong>📊 My AAI report</strong> button at the bottom right.</p>
   </div>
 
   <div id="content" hidden>
@@ -35,16 +38,16 @@
     <p class="aai-section" id="kpi-title"></p>
     <div class="aai-grid" id="kpis"></div>
 
-    <p class="aai-section">Activity and satisfaction</p>
+    <p class="aai-section" data-i="secActivity">Activity and satisfaction</p>
     <div class="aai-two">
       <section class="aai-card">
-        <h2>Sessions per month</h2>
-        <p class="aai-sub">Sessions ended each month; hover a bar to see learners.</p>
+        <h2 data-i="monthlyH">Sessions per month</h2>
+        <p class="aai-sub" data-i="monthlyP">Sessions ended each month; hover a bar to see learners.</p>
         <div class="aai-chart" id="chart-monthly"></div>
       </section>
       <section class="aai-card">
-        <h2>CSAT score per session</h2>
-        <p class="aai-sub">One dot per rated session, sized by learners. Green at or above the 4.75 threshold, orange to red below it.</p>
+        <h2 data-i="dotsH">CSAT score per session</h2>
+        <p class="aai-sub" data-i="dotsP">One dot per rated session, sized by learners. Green at or above the 4.75 threshold, orange to red below it.</p>
         <div class="aai-chart" id="chart-dots"></div>
       </section>
     </div>
@@ -52,42 +55,42 @@
     <div class="aai-two">
       <section class="aai-card">
         <h2 id="courses-title">Courses delivered</h2>
-        <p class="aai-sub">Sessions per course; bar colour shows the average CSAT of rated sessions.</p>
+        <p class="aai-sub" data-i="coursesP">Sessions per course; bar colour shows the average CSAT of rated sessions.</p>
         <div class="aai-chart" id="chart-courses"></div>
       </section>
       <section class="aai-card">
-        <h2>Year over year</h2>
-        <p class="aai-sub">Sessions per year (all known years); hover for learners and average CSAT.</p>
+        <h2 data-i="yearsH">Year over year</h2>
+        <p class="aai-sub" data-i="yearsP">Sessions per year (all known years); hover for learners and average CSAT.</p>
         <div class="aai-chart" id="chart-years"></div>
       </section>
     </div>
 
-    <p class="aai-section">Skills and approvals</p>
+    <p class="aai-section" data-i="secSkills">Skills and approvals</p>
     <div class="aai-two">
       <section class="aai-card">
-        <h2>AWS Certifications</h2>
-        <p class="aai-sub">Sorted by expiry date. Orange: expires within the next 6 months.</p>
+        <h2 data-i="certsH">AWS Certifications</h2>
+        <p class="aai-sub" data-i="certsP">Sorted by expiry date. Orange: expires within the next 6 months.</p>
         <div class="aai-wrap">
           <table class="aai-table">
-            <thead><tr><th>Certification</th><th>Expires</th><th class="aai-num">Days</th></tr></thead>
+            <thead><tr><th data-i="thCert">Certification</th><th data-i="thExpires">Expires</th><th class="aai-num" data-i="thDays">Days</th></tr></thead>
             <tbody id="certs"></tbody>
           </table>
         </div>
       </section>
       <section class="aai-card">
-        <h2>AI learning path</h2>
-        <p class="aai-sub">AAI programme badges and their prerequisites.</p>
+        <h2 data-i="badgesH">AI learning path</h2>
+        <p class="aai-sub" data-i="badgesP">AAI programme badges and their prerequisites.</p>
         <div class="aai-badges" id="badges"></div>
       </section>
     </div>
 
     <section class="aai-card">
-      <h2>Approved course catalogue</h2>
+      <h2 data-i="catalogH">Approved course catalogue</h2>
       <p class="aai-sub" id="catalog-sub"></p>
       <div class="aai-chart is-short" id="chart-split"></div>
       <div class="aai-wrap">
         <table class="aai-table">
-          <thead><tr><th>Approved, never delivered</th><th class="aai-num">Approved on</th></tr></thead>
+          <thead><tr><th data-i="thNever">Approved, never delivered</th><th class="aai-num" data-i="thOn">Approved on</th></tr></thead>
           <tbody id="never"></tbody>
         </table>
       </div>
@@ -97,6 +100,7 @@
   </div>
 </div>
 <script src="d3.min.js"></script>
+<script src="i18n.js"></script>
 <script src="dashboard.js"></script>
 </body>
 </html>
