@@ -5,7 +5,7 @@
   const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
 
-  const NUM = window.AAI_LANG === 'pt' ? d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['R$ ', ''] }) : d3;
+  const NUM = window.AAI_LANG === 'pt' || window.AAI_LANG === 'it' ? d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ''] }) : window.AAI_LANG === 'es' ? d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['$', ''] }) : d3;
   const fInt = NUM.format(',d');
   const fDec2 = NUM.format('.2f');
   const signed = (f) => (v) => (v > 0 ? '+' : '') + f(v);
@@ -370,7 +370,7 @@
   }
 
   // Static texts of the page and language switch
-  document.documentElement.lang = LANG === 'pt' ? 'pt-BR' : 'en';
+  document.documentElement.lang = { pt: 'pt-BR', es: 'es-419', it: 'it' }[LANG] || 'en';
   document.querySelectorAll('[data-i]').forEach((n) => { n.textContent = T.html[n.getAttribute('data-i')]; });
   document.querySelectorAll('[data-i-html]').forEach((n) => { n.replaceChildren(...T.htmlRich[n.getAttribute('data-i-html')]()); });
   const ls = $('lang'); ls.value = LANG;

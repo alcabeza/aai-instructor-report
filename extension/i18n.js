@@ -1,9 +1,11 @@
-// Report texts in English and Brazilian Portuguese.
+// Report texts in English, Brazilian Portuguese, Latin American Spanish and Italian.
 // Language: the reader's choice (stored), otherwise the browser language.
 (() => {
   let saved = null;
   try { saved = localStorage.getItem('aaiLang'); } catch (e) { /* storage unavailable */ }
-  const lang = saved === 'en' || saved === 'pt' ? saved : /^pt/i.test(navigator.language || '') ? 'pt' : 'en';
+  const LANGS = ['en', 'pt', 'es', 'it'];
+  const nav = (navigator.language || '').slice(0, 2).toLowerCase();
+  const lang = LANGS.includes(saved) ? saved : LANGS.includes(nav) ? nav : 'en';
 
   const strong = (t) => { const b = document.createElement('strong'); b.textContent = t; return b; };
 
@@ -171,6 +173,170 @@
     }
   };
 
+  const es = {
+    locale: 'es-419',
+    months: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'],
+    date: (m, d, y) => `${d} de ${m} de ${y}`,
+    instructor: 'Instructor AAI',
+    role: 'Instructor técnico de AWS (AAI)',
+    authorized: 'Autorizado',
+    aiBadges: 'Badges de IA: ',
+    at: ' a las ',
+    readOn: 'Datos leídos el ',
+    foot: (when, thr) => `Fuente: panel del instructor en el portal AWS AAI, leído el ${when}. Es posible que aún no estén disponibles la cantidad de participantes y las notas de las sesiones más recientes. CSAT mínimo para seguir siendo instructor: ${thr}.`,
+    ytd: 'en lo que va del año',
+    fullYear: 'año completo',
+    inYear: (y) => `En ${y}: `,
+    session: ['sesión', 'sesiones'],
+    learnerTrained: ['participante capacitado', 'participantes capacitados'],
+    andCsat: ' y un CSAT de ',
+    certExpires: ['certificación vence en los próximos 6 meses.', 'certificaciones vencen en los próximos 6 meses.'],
+    noCertExpires: 'Ninguna certificación vence en los próximos 6 meses.',
+    vs: (y) => `vs ${y}`,
+    threshold: 'Mínimo',
+    indicators: (y, label) => `Indicadores de ${y} (${label})`,
+    computed: 'calculados a partir de las sesiones',
+    k_csat: 'CSAT del instructor',
+    k_resp: 'Respuestas a la encuesta',
+    k_rate: 'Tasa de respuesta',
+    pts: 'pts ',
+    k_days: 'Días de impartición',
+    k_avg: 'CSAT promedio por sesión',
+    k_sessions: 'Sesiones impartidas',
+    k_learners: 'Participantes capacitados',
+    withScore: (n) => `${n} con nota CSAT`,
+    noSessionsYear: 'Ninguna sesión este año.',
+    noSessions: 'Ninguna sesión.',
+    noRated: 'Ninguna sesión evaluada este año.',
+    ariaMonthly: (y) => `Sesiones por mes en ${y}`,
+    ariaDots: (y, thr) => `Nota CSAT de cada sesión evaluada en ${y}, con el mínimo de ${thr}`,
+    ariaCourses: (y) => `Sesiones por curso en ${y}`,
+    ariaYears: 'Sesiones por año',
+    sessions: 'Sesiones',
+    learners: 'Participantes',
+    end: 'Fin',
+    below: ' (por debajo del mínimo)',
+    na: 'n/d',
+    thrShort: 'Mínimo del instructor',
+    thrLong: 'Mínimo para seguir siendo instructor',
+    coursesIn: (y) => `Cursos impartidos en ${y}`,
+    noScore: 'sin nota',
+    avgCsat: 'CSAT promedio',
+    rated: (n) => ` (${n} ${n === 1 ? 'evaluada' : 'evaluadas'})`,
+    noCerts: 'No se encontraron certificaciones.',
+    expired: 'vencida',
+    noBadges: 'No se encontraron badges en la pestaña Progress.',
+    prereqLeft: ['requisito pendiente', 'requisitos pendientes'],
+    format: ['formato', 'formatos'],
+    approved: (n) => `${n} cursos aprobados`,
+    excluding: (n, f) => ` (sin contar ${n} ${f} "Discovery Day")`,
+    recent: '. Las aprobaciones más recientes aún están por impartirse por primera vez.',
+    ariaSplit: (a, b) => `${a} cursos ya impartidos, ${b} nunca impartidos`,
+    already: (n) => `${n} ya impartidos`,
+    never: (n) => `${n} nunca impartidos`,
+    allDelivered: 'Todos los cursos aprobados se impartieron al menos una vez.',
+    reportTitle: 'Informe AAI',
+    html: {
+      year: 'Año', lang: 'Idioma', json: 'Exportar datos (JSON)', print: 'Imprimir / PDF',
+      emptyH: 'Todavía no hay informe',
+      secActivity: 'Actividad y satisfacción',
+      monthlyH: 'Sesiones por mes', monthlyP: 'Sesiones terminadas cada mes; pasa el mouse sobre una barra para ver los participantes.',
+      dotsH: 'Nota CSAT por sesión', dotsP: 'Un punto por sesión evaluada, con tamaño según los participantes. Verde desde el mínimo de 4,75; de naranja a rojo por debajo.',
+      coursesP: 'Sesiones por curso; el color de la barra muestra el CSAT promedio de las sesiones evaluadas.',
+      yearsH: 'Evolución por año', yearsP: 'Sesiones por año (todos los años conocidos); pasa el mouse para ver los participantes y el CSAT promedio.',
+      secSkills: 'Competencias y aprobaciones',
+      certsH: 'Certificaciones de AWS', certsP: 'Ordenadas por fecha de vencimiento. Naranja: vence en los próximos 6 meses.',
+      thCert: 'Certificación', thExpires: 'Vencimiento', thDays: 'Días',
+      badgesH: 'Ruta de aprendizaje en IA', badgesP: 'Badges del programa AAI y sus requisitos.',
+      catalogH: 'Catálogo de cursos aprobados', thNever: 'Aprobados, nunca impartidos', thOn: 'Aprobado el'
+    },
+    htmlRich: {
+      emptyP: () => ['Abre tu página ', strong('Technical Instructor'), ' en el portal AAI y haz clic en el botón ', strong('📊 Mi informe AAI'), ' abajo a la derecha.']
+    }
+  };
+
+  const it = {
+    locale: 'it-IT',
+    months: ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'],
+    date: (m, d, y) => `${d} ${m} ${y}`,
+    instructor: 'Istruttore AAI',
+    role: 'Istruttore tecnico AWS (AAI)',
+    authorized: 'Autorizzato',
+    aiBadges: 'Badge IA: ',
+    at: ' alle ',
+    readOn: 'Dati letti il ',
+    foot: (when, thr) => `Fonte: dashboard dell'istruttore nel portale AWS AAI, letta il ${when}. Il numero di partecipanti e i punteggi delle sessioni più recenti potrebbero non essere ancora disponibili. CSAT minimo per restare istruttore: ${thr}.`,
+    ytd: 'da inizio anno',
+    fullYear: 'anno intero',
+    inYear: (y) => `Nel ${y}: `,
+    session: ['sessione', 'sessioni'],
+    learnerTrained: ['partecipante formato', 'partecipanti formati'],
+    andCsat: ' e un CSAT di ',
+    certExpires: ['certificazione scade nei prossimi 6 mesi.', 'certificazioni scadono nei prossimi 6 mesi.'],
+    noCertExpires: 'Nessuna certificazione scade nei prossimi 6 mesi.',
+    vs: (y) => `vs ${y}`,
+    threshold: 'Soglia',
+    indicators: (y, label) => `Indicatori ${y} (${label})`,
+    computed: 'calcolati dalle sessioni',
+    k_csat: "CSAT dell'istruttore",
+    k_resp: 'Risposte al sondaggio',
+    k_rate: 'Tasso di risposta',
+    pts: 'pt ',
+    k_days: 'Giorni di erogazione',
+    k_avg: 'CSAT medio per sessione',
+    k_sessions: 'Sessioni erogate',
+    k_learners: 'Partecipanti formati',
+    withScore: (n) => `${n} con punteggio CSAT`,
+    noSessionsYear: "Nessuna sessione quest'anno.",
+    noSessions: 'Nessuna sessione.',
+    noRated: "Nessuna sessione valutata quest'anno.",
+    ariaMonthly: (y) => `Sessioni al mese nel ${y}`,
+    ariaDots: (y, thr) => `Punteggio CSAT di ogni sessione valutata nel ${y}, con la soglia di ${thr}`,
+    ariaCourses: (y) => `Sessioni per corso nel ${y}`,
+    ariaYears: 'Sessioni per anno',
+    sessions: 'Sessioni',
+    learners: 'Partecipanti',
+    end: 'Fine',
+    below: ' (sotto la soglia)',
+    na: 'n/d',
+    thrShort: 'Soglia istruttore',
+    thrLong: 'Minimo per restare istruttore',
+    coursesIn: (y) => `Corsi erogati nel ${y}`,
+    noScore: 'nessun punteggio',
+    avgCsat: 'CSAT medio',
+    rated: (n) => ` (${n} ${n === 1 ? 'valutata' : 'valutate'})`,
+    noCerts: 'Nessuna certificazione trovata.',
+    expired: 'scaduta',
+    noBadges: 'Nessun badge trovato nella scheda Progress.',
+    prereqLeft: ['prerequisito mancante', 'prerequisiti mancanti'],
+    format: ['formato', 'formati'],
+    approved: (n) => `${n} corsi approvati`,
+    excluding: (n, f) => ` (esclusi ${n} ${f} "Discovery Day")`,
+    recent: ". Le approvazioni più recenti devono ancora essere erogate per la prima volta.",
+    ariaSplit: (a, b) => `${a} corsi già erogati, ${b} mai erogati`,
+    already: (n) => `${n} già erogati`,
+    never: (n) => `${n} mai erogati`,
+    allDelivered: 'Ogni corso approvato è stato erogato almeno una volta.',
+    reportTitle: 'Report AAI',
+    html: {
+      year: 'Anno', lang: 'Lingua', json: 'Esporta i dati (JSON)', print: 'Stampa / PDF',
+      emptyH: 'Ancora nessun report',
+      secActivity: 'Attività e soddisfazione',
+      monthlyH: 'Sessioni al mese', monthlyP: 'Sessioni concluse ogni mese; passa il mouse su una barra per vedere i partecipanti.',
+      dotsH: 'Punteggio CSAT per sessione', dotsP: 'Un punto per sessione valutata, dimensionato in base ai partecipanti. Verde dalla soglia di 4,75 in su, da arancione a rosso al di sotto.',
+      coursesP: 'Sessioni per corso; il colore della barra indica il CSAT medio delle sessioni valutate.',
+      yearsH: 'Anno su anno', yearsP: 'Sessioni per anno (tutti gli anni noti); passa il mouse per vedere i partecipanti e il CSAT medio.',
+      secSkills: 'Competenze e approvazioni',
+      certsH: 'Certificazioni AWS', certsP: 'Ordinate per data di scadenza. Arancione: scade nei prossimi 6 mesi.',
+      thCert: 'Certificazione', thExpires: 'Scadenza', thDays: 'Giorni',
+      badgesH: "Percorso di apprendimento sull'IA", badgesP: 'Badge del programma AAI e relativi prerequisiti.',
+      catalogH: 'Catalogo dei corsi approvati', thNever: 'Approvati, mai erogati', thOn: 'Approvato il'
+    },
+    htmlRich: {
+      emptyP: () => ['Apri la tua pagina ', strong('Technical Instructor'), ' nel portale AAI, poi fai clic sul pulsante ', strong('📊 Il mio report AAI'), ' in basso a destra.']
+    }
+  };
+
   window.AAI_LANG = lang;
-  window.AAI_T = lang === 'pt' ? pt : en;
+  window.AAI_T = { en, pt, es, it }[lang];
 })();
