@@ -210,21 +210,22 @@
   }
 
   // ---- Language (same choice as the report page) ----
-  let PT = /^pt/i.test(navigator.language || '');
+  const LANGS = ['en', 'pt', 'es', 'it'];
+  let LI = Math.max(0, LANGS.indexOf((navigator.language || 'en').slice(0, 2).toLowerCase()));
   const TXT = {
-    idle: ['📊 My AAI report', '📊 Meu relatório AAI'],
-    title: ['Reads your dashboard and opens a visual report in a new tab', 'Lê o seu painel e abre um relatório visual em uma nova aba'],
-    notPage: ['Open your "Technical Instructor" page on the AAI portal first.', 'Abra primeiro a sua página "Technical Instructor" no portal AAI.'],
-    opening: ['Opening report…', 'Abrindo o relatório…'],
-    failed: ['Failed: ', 'Falha: '],
-    sessions: ['Reading sessions…', 'Lendo as sessões…'],
-    progress: ['Reading indicators…', 'Lendo os indicadores…'],
-    approved: ['Reading approved courses…', 'Lendo os cursos aprovados…'],
-    ramping: ['Reading ramping courses…', 'Lendo os cursos em preparação…'],
-    certs: ['Reading certifications…', 'Lendo as certificações…'],
-    providers: ['Reading providers…', 'Lendo os provedores…']
+    idle: ['📊 My AAI report', '📊 Meu relatório AAI', '📊 Mi informe AAI', '📊 Il mio report AAI'],
+    title: ['Reads your dashboard and opens a visual report in a new tab', 'Lê o seu painel e abre um relatório visual em uma nova aba', 'Lee tu panel y abre un informe visual en una nueva pestaña', 'Legge la tua dashboard e apre un report visivo in una nuova scheda'],
+    notPage: ['Open your "Technical Instructor" page on the AAI portal first.', 'Abra primeiro a sua página "Technical Instructor" no portal AAI.', 'Abre primero tu página "Technical Instructor" en el portal AAI.', 'Apri prima la tua pagina "Technical Instructor" nel portale AAI.'],
+    opening: ['Opening report…', 'Abrindo o relatório…', 'Abriendo el informe…', 'Apertura del report…'],
+    failed: ['Failed: ', 'Falha: ', 'Error: ', 'Errore: '],
+    sessions: ['Reading sessions…', 'Lendo as sessões…', 'Leyendo las sesiones…', 'Lettura delle sessioni…'],
+    progress: ['Reading indicators…', 'Lendo os indicadores…', 'Leyendo los indicadores…', 'Lettura degli indicatori…'],
+    approved: ['Reading approved courses…', 'Lendo os cursos aprovados…', 'Leyendo los cursos aprobados…', 'Lettura dei corsi approvati…'],
+    ramping: ['Reading ramping courses…', 'Lendo os cursos em preparação…', 'Leyendo los cursos en preparación…', 'Lettura dei corsi in preparazione…'],
+    certs: ['Reading certifications…', 'Lendo as certificações…', 'Leyendo las certificaciones…', 'Lettura delle certificazioni…'],
+    providers: ['Reading providers…', 'Lendo os provedores…', 'Leyendo los proveedores…', 'Lettura dei provider…']
   };
-  const L = (k) => TXT[k][PT ? 1 : 0];
+  const L = (k) => TXT[k][LI];
 
   // ---- Button ----
   let btn = null;
@@ -279,7 +280,7 @@
 
   setInterval(ensureButton, 1500);
   // Language chosen on the report page, if any, then the button
-  chrome.storage.local.get('aaiLang').then(({ aaiLang }) => { if (aaiLang === 'en' || aaiLang === 'pt') PT = aaiLang === 'pt'; }).catch(() => {}).then(() => { if (btn && !running) setBtn('idle', L('idle')); });
+  chrome.storage.local.get('aaiLang').then(({ aaiLang }) => { if (LANGS.includes(aaiLang)) LI = LANGS.indexOf(aaiLang); }).catch(() => {}).then(() => { if (btn && !running) setBtn('idle', L('idle')); });
   ensureButton();
 
   chrome.runtime.onMessage.addListener((msg) => {

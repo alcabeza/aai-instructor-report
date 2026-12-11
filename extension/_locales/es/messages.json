@@ -1,0 +1,11 @@
+{
+  "name": {
+    "message": "AAI Instructor Report"
+  },
+  "description": {
+    "message": "Con un clic, tu panel de instructor en el portal AWS AAI se convierte en un informe visual."
+  },
+  "actionTitle": {
+    "message": "Generar mi informe AAI"
+  }
+}

@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. Versions follow [semantic versioning](https://semver.org/).
 
+## [1.4.0] - 2026-12-11
+
+### Added
+- Latin American Spanish and Italian interface: report, portal button, extension name and description. The language selector on the report now offers English, Português (Brasil), Español (Latinoamérica) and Italiano.
+
 ## [1.3.0] - 2026-12-10
 
 ### Added
