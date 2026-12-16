@@ -59,6 +59,8 @@ Full instructions: [docs/installation.md](docs/installation.md).
 
 ## Documentation
 
+**User guide (PDF):** [Français](https://d3ulknhm60dsva.cloudfront.net/guides/aai-instructor-report-fr.pdf) · [English](https://d3ulknhm60dsva.cloudfront.net/guides/aai-instructor-report-en.pdf) · [Português (Brasil)](https://d3ulknhm60dsva.cloudfront.net/guides/aai-instructor-report-pt.pdf) · [Español](https://d3ulknhm60dsva.cloudfront.net/guides/aai-instructor-report-es.pdf) · [Italiano](https://d3ulknhm60dsva.cloudfront.net/guides/aai-instructor-report-it.pdf)
+
 - [Installation](docs/installation.md): Windows installer, manual install, updates, uninstall, corporate deployment
 - [Usage](docs/usage.md): generating, reading and sharing the report
 - [Architecture](docs/architecture.md): components, data flow, how the portal is read
