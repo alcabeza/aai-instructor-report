@@ -1,0 +1,11 @@
+{
+  "name": {
+    "message": "AAI Instructor Report"
+  },
+  "description": {
+    "message": "En un clic, votre tableau de bord instructeur du portail AWS AAI devient un rapport visuel."
+  },
+  "actionTitle": {
+    "message": "Générer mon rapport AAI"
+  }
+}
