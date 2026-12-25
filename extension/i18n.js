@@ -1,9 +1,9 @@
-// Report texts in English, Brazilian Portuguese, Latin American Spanish and Italian.
+// Report texts in English, Brazilian Portuguese, Latin American Spanish, Italian and French.
 // Language: the reader's choice (stored), otherwise the browser language.
 (() => {
   let saved = null;
   try { saved = localStorage.getItem('aaiLang'); } catch (e) { /* storage unavailable */ }
-  const LANGS = ['en', 'pt', 'es', 'it'];
+  const LANGS = ['en', 'pt', 'es', 'it', 'fr'];
   const nav = (navigator.language || '').slice(0, 2).toLowerCase();
   const lang = LANGS.includes(saved) ? saved : LANGS.includes(nav) ? nav : 'en';
 
@@ -241,7 +241,7 @@
       emptyH: 'Todavía no hay informe',
       secActivity: 'Actividad y satisfacción',
       monthlyH: 'Sesiones por mes', monthlyP: 'Sesiones terminadas cada mes; pasa el mouse sobre una barra para ver los participantes.',
-      dotsH: 'Nota CSAT por sesión', dotsP: 'Un punto por sesión evaluada, con tamaño según los participantes. Verde desde el mínimo de 4,75; de naranja a rojo por debajo.',
+      dotsH: 'Nota CSAT por sesión', dotsP: 'Un punto por sesión evaluada, con tamaño según los participantes. Verde desde el mínimo de 4.75; de naranja a rojo por debajo.',
       coursesP: 'Sesiones por curso; el color de la barra muestra el CSAT promedio de las sesiones evaluadas.',
       yearsH: 'Evolución por año', yearsP: 'Sesiones por año (todos los años conocidos); pasa el mouse para ver los participantes y el CSAT promedio.',
       secSkills: 'Competencias y aprobaciones',
@@ -337,6 +337,88 @@
     }
   };
 
+  const fr = {
+    locale: 'fr-FR',
+    months: ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'],
+    date: (m, d, y) => `${d === 1 ? '1er' : d} ${m} ${y}`,
+    instructor: 'Instructeur AAI',
+    role: 'Instructeur technique AWS (AAI)',
+    authorized: 'Autorisé',
+    aiBadges: 'Badges IA : ',
+    at: ' à ',
+    readOn: 'Données lues le ',
+    foot: (when, thr) => `Source : tableau de bord instructeur du portail AWS AAI, lu le ${when}. Le nombre de participants et les notes des sessions les plus récentes peuvent ne pas être encore disponibles. CSAT minimal pour rester instructeur : ${thr}.`,
+    ytd: "depuis le début de l'année",
+    fullYear: 'année complète',
+    inYear: (y) => `En ${y} : `,
+    session: ['session', 'sessions'],
+    learnerTrained: ['participant formé', 'participants formés'],
+    andCsat: ' et un CSAT de ',
+    certExpires: ['certification expire dans les 6 prochains mois.', 'certifications expirent dans les 6 prochains mois.'],
+    noCertExpires: "Aucune certification n'expire dans les 6 prochains mois.",
+    vs: (y) => `vs ${y}`,
+    threshold: 'Seuil',
+    indicators: (y, label) => `Indicateurs ${y} (${label})`,
+    computed: 'calculés à partir des sessions',
+    k_csat: "CSAT de l'instructeur",
+    k_resp: "Réponses à l'enquête",
+    k_rate: 'Taux de réponse',
+    pts: 'pts ',
+    k_days: "Jours d'animation",
+    k_avg: 'CSAT moyen par session',
+    k_sessions: 'Sessions animées',
+    k_learners: 'Participants formés',
+    withScore: (n) => `${n} avec une note CSAT`,
+    noSessionsYear: 'Aucune session cette année.',
+    noSessions: 'Aucune session.',
+    noRated: 'Aucune session notée cette année.',
+    ariaMonthly: (y) => `Sessions par mois en ${y}`,
+    ariaDots: (y, thr) => `Note CSAT de chaque session notée en ${y}, avec le seuil de ${thr}`,
+    ariaCourses: (y) => `Sessions par cours en ${y}`,
+    ariaYears: 'Sessions par année',
+    sessions: 'Sessions',
+    learners: 'Participants',
+    end: 'Fin',
+    below: ' (sous le seuil)',
+    na: 'n/d',
+    thrShort: 'Seuil instructeur',
+    thrLong: 'Minimum pour rester instructeur',
+    coursesIn: (y) => `Cours animés en ${y}`,
+    noScore: 'pas de note',
+    avgCsat: 'CSAT moyen',
+    rated: (n) => ` (${n} ${n === 1 ? 'notée' : 'notées'})`,
+    noCerts: 'Aucune certification trouvée.',
+    expired: 'expirée',
+    noBadges: "Aucun badge trouvé dans l'onglet Progress.",
+    prereqLeft: ['prérequis restant', 'prérequis restants'],
+    format: ['format', 'formats'],
+    approved: (n) => `${n} cours approuvés`,
+    excluding: (n, f) => ` (hors ${n} ${f} « Discovery Day »)`,
+    recent: '. Les approbations les plus récentes restent à animer pour la première fois.',
+    ariaSplit: (a, b) => `${a} cours déjà animés, ${b} jamais animés`,
+    already: (n) => `${n} déjà animés`,
+    never: (n) => `${n} jamais animés`,
+    allDelivered: 'Chaque cours approuvé a été animé au moins une fois.',
+    reportTitle: 'Rapport AAI',
+    html: {
+      year: 'Année', lang: 'Langue', json: 'Exporter les données (JSON)', print: 'Imprimer / PDF',
+      emptyH: 'Pas encore de rapport',
+      secActivity: 'Activité et satisfaction',
+      monthlyH: 'Sessions par mois', monthlyP: 'Sessions terminées chaque mois ; survolez une barre pour voir les participants.',
+      dotsH: 'Note CSAT par session', dotsP: "Un point par session notée, dimensionné selon le nombre de participants. Vert à partir du seuil de 4,75, de l'orange au rouge en dessous.",
+      coursesP: 'Sessions par cours ; la couleur de la barre indique le CSAT moyen des sessions notées.',
+      yearsH: "D'une année à l'autre", yearsP: 'Sessions par année (toutes les années connues) ; survolez pour voir les participants et le CSAT moyen.',
+      secSkills: 'Compétences et approbations',
+      certsH: 'Certifications AWS', certsP: "Triées par date d'expiration. Orange : expire dans les 6 prochains mois.",
+      thCert: 'Certification', thExpires: 'Expiration', thDays: 'Jours',
+      badgesH: "Parcours d'apprentissage IA", badgesP: 'Badges du programme AAI et leurs prérequis.',
+      catalogH: 'Catalogue des cours approuvés', thNever: 'Approuvés, jamais animés', thOn: 'Approuvé le'
+    },
+    htmlRich: {
+      emptyP: () => ['Ouvrez votre page ', strong('Technical Instructor'), ' sur le portail AAI, puis cliquez sur le bouton ', strong('📊 Mon rapport AAI'), ' en bas à droite.']
+    }
+  };
+
   window.AAI_LANG = lang;
-  window.AAI_T = { en, pt, es, it }[lang];
+  window.AAI_T = { en, pt, es, it, fr }[lang];
 })();

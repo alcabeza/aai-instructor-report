@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here. Versions follow [semantic versioning](https://semver.org/).
 
+## [1.5.0] - 2026-12-25
+
+### Added
+- French interface: report, portal button, extension name and description. The language selector on the report now offers five languages.
+- Chrome Web Store links in the README and the installation guide.
+
+### Fixed
+- Spanish report: the CSAT threshold in the chart caption uses the same decimal separator as the figures (4.75).
+
 ## [1.4.0] - 2026-12-11
 
 ### Added

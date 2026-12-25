@@ -210,20 +210,20 @@
   }
 
   // ---- Language (same choice as the report page) ----
-  const LANGS = ['en', 'pt', 'es', 'it'];
+  const LANGS = ['en', 'pt', 'es', 'it', 'fr'];
   let LI = Math.max(0, LANGS.indexOf((navigator.language || 'en').slice(0, 2).toLowerCase()));
   const TXT = {
-    idle: ['📊 My AAI report', '📊 Meu relatório AAI', '📊 Mi informe AAI', '📊 Il mio report AAI'],
-    title: ['Reads your dashboard and opens a visual report in a new tab', 'Lê o seu painel e abre um relatório visual em uma nova aba', 'Lee tu panel y abre un informe visual en una nueva pestaña', 'Legge la tua dashboard e apre un report visivo in una nuova scheda'],
-    notPage: ['Open your "Technical Instructor" page on the AAI portal first.', 'Abra primeiro a sua página "Technical Instructor" no portal AAI.', 'Abre primero tu página "Technical Instructor" en el portal AAI.', 'Apri prima la tua pagina "Technical Instructor" nel portale AAI.'],
-    opening: ['Opening report…', 'Abrindo o relatório…', 'Abriendo el informe…', 'Apertura del report…'],
-    failed: ['Failed: ', 'Falha: ', 'Error: ', 'Errore: '],
-    sessions: ['Reading sessions…', 'Lendo as sessões…', 'Leyendo las sesiones…', 'Lettura delle sessioni…'],
-    progress: ['Reading indicators…', 'Lendo os indicadores…', 'Leyendo los indicadores…', 'Lettura degli indicatori…'],
-    approved: ['Reading approved courses…', 'Lendo os cursos aprovados…', 'Leyendo los cursos aprobados…', 'Lettura dei corsi approvati…'],
-    ramping: ['Reading ramping courses…', 'Lendo os cursos em preparação…', 'Leyendo los cursos en preparación…', 'Lettura dei corsi in preparazione…'],
-    certs: ['Reading certifications…', 'Lendo as certificações…', 'Leyendo las certificaciones…', 'Lettura delle certificazioni…'],
-    providers: ['Reading providers…', 'Lendo os provedores…', 'Leyendo los proveedores…', 'Lettura dei provider…']
+    idle: ['📊 My AAI report', '📊 Meu relatório AAI', '📊 Mi informe AAI', '📊 Il mio report AAI', '📊 Mon rapport AAI'],
+    title: ['Reads your dashboard and opens a visual report in a new tab', 'Lê o seu painel e abre um relatório visual em uma nova aba', 'Lee tu panel y abre un informe visual en una nueva pestaña', 'Legge la tua dashboard e apre un report visivo in una nuova scheda', 'Lit votre tableau de bord et ouvre un rapport visuel dans un nouvel onglet'],
+    notPage: ['Open your "Technical Instructor" page on the AAI portal first.', 'Abra primeiro a sua página "Technical Instructor" no portal AAI.', 'Abre primero tu página "Technical Instructor" en el portal AAI.', 'Apri prima la tua pagina "Technical Instructor" nel portale AAI.', 'Ouvrez d’abord votre page "Technical Instructor" sur le portail AAI.'],
+    opening: ['Opening report…', 'Abrindo o relatório…', 'Abriendo el informe…', 'Apertura del report…', 'Ouverture du rapport…'],
+    failed: ['Failed: ', 'Falha: ', 'Error: ', 'Errore: ', 'Échec : '],
+    sessions: ['Reading sessions…', 'Lendo as sessões…', 'Leyendo las sesiones…', 'Lettura delle sessioni…', 'Lecture des sessions…'],
+    progress: ['Reading indicators…', 'Lendo os indicadores…', 'Leyendo los indicadores…', 'Lettura degli indicatori…', 'Lecture des indicateurs…'],
+    approved: ['Reading approved courses…', 'Lendo os cursos aprovados…', 'Leyendo los cursos aprobados…', 'Lettura dei corsi approvati…', 'Lecture des cours approuvés…'],
+    ramping: ['Reading ramping courses…', 'Lendo os cursos em preparação…', 'Leyendo los cursos en preparación…', 'Lettura dei corsi in preparazione…', 'Lecture des cours en préparation…'],
+    certs: ['Reading certifications…', 'Lendo as certificações…', 'Leyendo las certificaciones…', 'Lettura delle certificazioni…', 'Lecture des certifications…'],
+    providers: ['Reading providers…', 'Lendo os provedores…', 'Leyendo los proveedores…', 'Lettura dei provider…', 'Lecture des organismes de formation…']
   };
   const L = (k) => TXT[k][LI];
 

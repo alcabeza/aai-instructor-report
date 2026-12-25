@@ -8,7 +8,7 @@ The instructor opens their *Technical Instructor* page on the AAI portal and cli
 
 *Preview generated from fictional data (`tests/preview/sample-data.js`).*
 
-**Languages:** English, Brazilian Portuguese, Latin American Spanish and Italian. The report follows the browser language; a selector on the report switches between them ([Portuguese preview](docs/images/report-desktop-pt.png)).
+**Languages:** English, Brazilian Portuguese, Latin American Spanish, Italian and French. The report follows the browser language; a selector on the report switches between them ([Portuguese preview](docs/images/report-desktop-pt.png)).
 
 ### On the portal
 
@@ -41,6 +41,8 @@ Version 1.0 (French interface) running in Chrome with real portal data, dark mod
 The report has a year selector, **Print / PDF** and **Export data (JSON)**.
 
 ## Quick start
+
+**Chrome:** install from the [Chrome Web Store](https://chromewebstore.google.com/detail/cmmhkonnpefhfapcdkmedckailcglnmi).
 
 **Microsoft Edge:** install from [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/aai-instructor-report/nknbnhheghkhicokfkgcehifdgoedagl).
 

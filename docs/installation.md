@@ -4,13 +4,14 @@ The extension works in every Chromium-based browser (Google Chrome, Microsoft Ed
 
 | Browser | Package | How |
 |---|---|---|
+| Google Chrome (Windows, macOS, Linux) | [Chrome Web Store](https://chromewebstore.google.com/detail/cmmhkonnpefhfapcdkmedckailcglnmi) | **Add to Chrome**; updates are automatic |
 | Microsoft Edge (Windows, macOS, Linux) | [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/aai-instructor-report/nknbnhheghkhicokfkgcehifdgoedagl) | **Get**, then **Add extension** (see [Microsoft Edge](#microsoft-edge)) |
-| Chrome, Brave, Opera, Vivaldi (Windows) | `AAI-Report-Installer-vX.Y.Z.zip` | Windows installer, then *Load unpacked* |
-| Chrome, Brave, Opera, Vivaldi (macOS, Linux) | `aai-instructor-report-extension-vX.Y.Z.zip` | *Load unpacked* (manual install) |
+| Manual install: Chrome, Brave, Opera, Vivaldi (Windows) | `AAI-Report-Installer-vX.Y.Z.zip` | Windows installer, then *Load unpacked* |
+| Manual install: Chrome, Brave, Opera, Vivaldi (macOS, Linux) | `aai-instructor-report-extension-vX.Y.Z.zip` | *Load unpacked* (manual install) |
 | Firefox (Windows, macOS, Linux) | the signed `.xpi` file attached to the [latest release](https://github.com/alcabeza/aai-instructor-report/releases/latest) | open it in Firefox, then **Add** (see [Firefox](#firefox)) |
 | Safari (macOS) | not available yet | see [Safari](#safari) |
 
-Except in Edge (store) and Firefox (signed file), the extension is installed as an *unpacked extension*, which requires **Developer mode**. The extensions page is `chrome://extensions`, `edge://extensions`, `brave://extensions`, `opera://extensions` or `vivaldi://extensions` depending on the browser; the steps below say `chrome://extensions`.
+Except from the Chrome and Edge stores and in Firefox (signed file), the extension is installed as an *unpacked extension*, which requires **Developer mode**. The extensions page is `chrome://extensions`, `edge://extensions`, `brave://extensions`, `opera://extensions` or `vivaldi://extensions` depending on the browser; the steps below say `chrome://extensions`.
 
 > Since Chrome 137, branded Chrome builds ignore the `--load-extension` command-line flag. A script therefore cannot install an unpacked extension silently: the **Load unpacked** click is always manual. The Windows installer automates everything else.
 
@@ -86,9 +87,4 @@ Safari uses the same web-extension code, but it must be wrapped in a macOS app b
 
 ## Corporate deployment
 
-For a one-click install without Developer mode, the extension must be published on the Chrome Web Store, publicly or as *unlisted*. Once published:
-
-- instructors install it with **Add to Chrome** and receive updates automatically;
-- IT can force-install it on managed Windows machines with the `ExtensionInstallForcelist` Chrome policy, using the Web Store extension ID.
-
-Publishing requires a Chrome Web Store developer account (one-time registration fee) and a review by Google. The listing will need a description, screenshots (see `docs/images/`, generated from fictional data) and a privacy statement (see [privacy.md](privacy.md)).
+The extension is on the [Chrome Web Store](https://chromewebstore.google.com/detail/cmmhkonnpefhfapcdkmedckailcglnmi): instructors install it with **Add to Chrome**, without Developer mode, and receive updates automatically. IT can force-install it on managed Windows machines with the `ExtensionInstallForcelist` Chrome policy, using the extension ID `cmmhkonnpefhfapcdkmedckailcglnmi`.
