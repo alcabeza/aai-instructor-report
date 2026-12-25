@@ -73,6 +73,16 @@
 
   // ---------- Insights and Golden Jacket (rules in insights.js) ----------
   const goldenNow = () => window.AAI_INSIGHTS.golden(DATA.certifications, Date.now());
+  function jacketIcon() {
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true');
+    [['body', 'M8.5 2.5 3.5 5 1.5 18.5 5.5 19.2 6.5 12V21.5H17.5V12L18.5 19.2 22.5 18.5 20.5 5 15.5 2.5 12 9Z'],
+      ['line', 'M12 9V21.5M8.5 2.5 7.5 7 12 9 16.5 7 15.5 2.5M8.8 16H10.2M13.8 16H15.2']].forEach(([c, d]) => {
+      const path = document.createElementNS(NS, 'path'); path.setAttribute('d', d); path.setAttribute('class', c); svg.appendChild(path);
+    });
+    return svg;
+  }
   const listText = (items, max = 3) => items.slice(0, max).join(', ') + (items.length > max ? ' ' + T.ins.more(items.length - max) : '');
 
   function insightText(i) {
@@ -116,7 +126,12 @@
     $('role').textContent = [T.role, provider, [p.geo, p.region].filter(Boolean).join(' / ')].filter(Boolean).join(' · ');
     const tags = $('tags'); tags.replaceChildren();
     Object.entries(p.statuses || {}).filter(([, on]) => on).forEach(([k]) => tags.appendChild(el('span', 'aai-tag is-star', '★ ' + k)));
-    if (goldenNow().complete) tags.appendChild(el('span', 'aai-tag is-golden', '★ ' + T.ins.gTag));
+    if (goldenNow().complete) {
+      const g = el('span', 'aai-tag is-golden');
+      g.title = T.ins.gTag;
+      g.append(jacketIcon(), 'Golden Jacket');
+      tags.appendChild(g);
+    }
     if (p.authorized) tags.appendChild(el('span', 'aai-tag', T.authorized));
     if (p.type) tags.appendChild(el('span', 'aai-tag', p.type));
     const badges = ((DATA.progress || {}).badges || []).filter((b) => b.done).map((b) => b.name.replace(/ Badge$/i, ''));
