@@ -86,3 +86,15 @@ body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 var(--
   .aai-toolbar { display: none; }
   .aai-card { break-inside: avoid; }
 }
+
+.aai-tag.is-golden { background: #ffc72c; border-color: #e0a800; color: #16191f; font-weight: 600; }
+.aai-insights { list-style: none; margin: 0; padding: 0; }
+.aai-insight { display: flex; gap: 12px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.aai-insight:first-child { border-top: 0; padding-top: 0; }
+.aai-insight:last-child { padding-bottom: 0; }
+.aai-level { flex: 0 0 104px; font-size: 12px; font-weight: 600; color: var(--series); }
+.aai-level.is-high { color: var(--bad); }
+.aai-level.is-watch { color: var(--warn); }
+.aai-golden { font-size: 12.5px; color: var(--muted); margin: 12px 0 0; }
+.aai-golden.is-complete { color: var(--fg); border-left: 3px solid #ffc72c; padding-left: 10px; }
+@media (max-width: 520px) { .aai-insight { flex-direction: column; gap: 2px; } .aai-level { flex-basis: auto; } }

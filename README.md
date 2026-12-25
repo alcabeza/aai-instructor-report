@@ -8,6 +8,8 @@ The instructor opens their *Technical Instructor* page on the AAI portal and cli
 
 *Preview generated from fictional data (`tests/preview/sample-data.js`).*
 
+**Insights and Golden Jacket:** the report lists suggestions for the coming months (renewals, CSAT, response rate, courses to review or deliver, next AI badge) and shows whether the instructor holds every active AWS certification required for the Golden Jacket. The rules and the certification list are in [`extension/insights.js`](extension/insights.js); review the list at each release.
+
 **Languages:** English, Brazilian Portuguese, Latin American Spanish, Italian and French. The report follows the browser language; a selector on the report switches between them ([Portuguese preview](docs/images/report-desktop-pt.png)).
 
 ### On the portal

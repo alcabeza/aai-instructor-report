@@ -6,6 +6,8 @@ All notable changes to this project are documented here. Versions follow [semant
 
 ### Added
 - French interface: report, portal button, extension name and description. The language selector on the report now offers five languages.
+- Insights: suggestions for the coming months, worked out locally from the data already read (certification renewals, CSAT, response rate, courses to review or deliver, next AI badge).
+- Golden Jacket: a tag when every active AWS certification required is held (12 until 31 December 2026, 11 afterwards; beta exams excluded), otherwise the certifications still missing.
 - Chrome Web Store links in the README and the installation guide.
 
 ### Fixed
