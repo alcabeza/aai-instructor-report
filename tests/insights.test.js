@@ -8,8 +8,9 @@ const NAMES = ['Cloud Practitioner', 'AI Practitioner', 'Solutions Architect - A
   'Machine Learning Engineer - Associate', 'Solutions Architect - Professional', 'DevOps Engineer - Professional', 'Generative AI Developer – Professional', 'Security - Specialty', 'Advanced Networking - Specialty'];
 const mk = (names, expires = '2028-06-01') => names.map((n) => ({ name: 'AWS Certified ' + n, expires, expired: false }));
 let g = golden(mk(NAMES), at('2026-12-25'));
-assert.deepStrictEqual([g.total, g.complete], [12, true]);
-g = golden(mk(NAMES.slice(0, 11)), at('2026-12-31')); assert.deepStrictEqual(g.missing, ['Advanced Networking - Specialty']);
+assert.deepStrictEqual([g.total, g.complete], [11, true]);
+g = golden(mk(NAMES.slice(0, 11)), at('2026-12-25')); assert.strictEqual(g.complete, true); // Advanced Networking not required
+g = golden(mk(NAMES.slice(0, 10)), at('2026-12-25')); assert.deepStrictEqual(g.missing, ['Security - Specialty']);
 g = golden(mk(NAMES.slice(0, 11)), at('2027-01-01')); assert.deepStrictEqual([g.total, g.complete], [11, true]);
 g = golden([...mk(NAMES.slice(1)), ...mk(['Cloud Practitioner'], '2026-12-01')], at('2026-12-25')); assert.deepStrictEqual(g.missing, ['Cloud Practitioner']);
 g = golden(mk(['AI Business Strategist', 'Machine Learning - Specialty', 'Machine Learning Engineer - Associate']), at('2026-12-25')); assert.strictEqual(g.held, 1);

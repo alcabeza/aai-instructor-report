@@ -8,8 +8,9 @@
   const RATE_TARGET = 50;       // response rate (%) under which a score rests on few answers (our own benchmark)
   const GOLDEN_NEAR = 3;        // suggest the Golden Jacket when this many certifications or fewer are missing
 
-  // Certifications to hold at the same time for the AWS Golden Jacket: every active one, betas excluded.
-  // AWS changes this list: review it at each release. `until` = last exam day of a retiring certification.
+  // Certifications to hold at the same time for the AWS Golden Jacket: every active one, except
+  // betas (AI Business Strategist) and retiring exams (Advanced Networking - Specialty, last exam day 2026-12-31).
+  // AWS changes this list: review it at each release.
   const LIST_DATE = '2026-12-25';
   const REQUIRED = [
     { name: 'Cloud Practitioner', re: /cloud practitioner/i },
@@ -22,8 +23,7 @@
     { name: 'Solutions Architect - Professional', re: /solutions architect.*professional/i },
     { name: 'DevOps Engineer - Professional', re: /devops engineer.*professional/i },
     { name: 'Generative AI Developer - Professional', re: /generative ai developer.*professional/i },
-    { name: 'Security - Specialty', re: /security.*specialty/i },
-    { name: 'Advanced Networking - Specialty', re: /advanced networking.*specialty/i, until: '2026-12-31' }
+    { name: 'Security - Specialty', re: /security.*specialty/i }
   ];
 
   const endOf = (iso) => Date.parse(iso + 'T23:59:59Z');
@@ -32,9 +32,8 @@
 
   function golden(certs, now) {
     const active = (certs || []).filter((c) => isActive(c, now));
-    const required = REQUIRED.filter((r) => !r.until || endOf(r.until) >= now);
-    const missing = required.filter((r) => !active.some((c) => r.re.test(c.name))).map((r) => r.name);
-    return { total: required.length, held: required.length - missing.length, missing, complete: missing.length === 0, listDate: LIST_DATE };
+    const missing = REQUIRED.filter((r) => !active.some((c) => r.re.test(c.name))).map((r) => r.name);
+    return { total: REQUIRED.length, held: REQUIRED.length - missing.length, missing, complete: missing.length === 0, listDate: LIST_DATE };
   }
 
   // Returns [{ level: 'high' | 'watch' | 'idea', key, ...values }], most urgent first.
@@ -48,7 +47,7 @@
     const latest = new Map();
     certs.forEach((c) => {
       const r = REQUIRED.find((q) => q.re.test(c.name));
-      if (!r || !c.expires || (r.until && endOf(r.until) < endOf(c.expires))) return;
+      if (!r || !c.expires) return;
       if (!latest.has(r.name) || latest.get(r.name).expires < c.expires) latest.set(r.name, c);
     });
     const dated = [...latest.values()].map((c) => ({ name: short(c.name), date: c.expires, days: Math.ceil((Date.parse(c.expires + 'T00:00:00Z') - now) / DAY) })).sort((a, b) => a.days - b.days);

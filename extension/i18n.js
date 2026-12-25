@@ -95,7 +95,7 @@
       gTag: "Golden Jacket: criteria met",
       gYes: (n) => `Golden Jacket: you hold all ${n} active AWS certifications required. AWS awards the jacket on request, not automatically.`,
       gNo: (h, n, l) => `Golden Jacket: ${h} of ${n} required certifications active. Missing: ${l}.`,
-      gNote: (d) => `List checked on ${d}, beta exams excluded; AWS may change it.`
+      gNote: (d) => `List checked on ${d}, beta and retiring exams excluded; AWS may change it.`
     },
     html: {
       secInsights: "Insights", insightsH: "Suggestions for the coming months", insightsP: "Worked out in your browser from the portal data. These are suggestions, not AWS requirements.",
@@ -203,7 +203,7 @@
       gTag: "Golden Jacket: critérios atendidos",
       gYes: (n) => `Golden Jacket: você tem todas as ${n} certificações AWS ativas exigidas. A AWS concede a jaqueta mediante solicitação, não automaticamente.`,
       gNo: (h, n, l) => `Golden Jacket: ${h} de ${n} certificações exigidas ativas. Faltam: ${l}.`,
-      gNote: (d) => `Lista verificada em ${d}, sem os exames beta; a AWS pode alterá-la.`
+      gNote: (d) => `Lista verificada em ${d}, sem os exames beta e os que serão descontinuados; a AWS pode alterá-la.`
     },
     html: {
       secInsights: "Insights", insightsH: "Sugestões para os próximos meses", insightsP: "Calculadas no seu navegador com os dados do portal. São sugestões, não exigências da AWS.",
@@ -311,7 +311,7 @@
       gTag: "Golden Jacket: criterios cumplidos",
       gYes: (n) => `Golden Jacket: tienes las ${n} certificaciones activas de AWS requeridas. AWS otorga la chaqueta a pedido, no automáticamente.`,
       gNo: (h, n, l) => `Golden Jacket: ${h} de ${n} certificaciones requeridas activas. Faltan: ${l}.`,
-      gNote: (d) => `Lista verificada el ${d}, sin los exámenes beta; AWS puede modificarla.`
+      gNote: (d) => `Lista verificada el ${d}, sin los exámenes beta ni los que se retiran; AWS puede modificarla.`
     },
     html: {
       secInsights: "Insights", insightsH: "Sugerencias para los próximos meses", insightsP: "Calculadas en tu navegador con los datos del portal. Son sugerencias, no requisitos de AWS.",
@@ -419,7 +419,7 @@
       gTag: "Golden Jacket: criteri soddisfatti",
       gYes: (n) => `Golden Jacket: hai tutte le ${n} certificazioni AWS attive richieste. AWS assegna la giacca su richiesta, non automaticamente.`,
       gNo: (h, n, l) => `Golden Jacket: ${h} certificazioni attive su ${n} richieste. Mancano: ${l}.`,
-      gNote: (d) => `Elenco verificato il ${d}, esami beta esclusi; AWS può modificarlo.`
+      gNote: (d) => `Elenco verificato il ${d}, esclusi gli esami beta e quelli in ritiro; AWS può modificarlo.`
     },
     html: {
       secInsights: "Insights", insightsH: "Suggerimenti per i prossimi mesi", insightsP: "Calcolati nel tuo browser dai dati del portale. Sono suggerimenti, non requisiti AWS.",
@@ -527,7 +527,7 @@
       gTag: "Golden Jacket : critères remplis",
       gYes: (n) => `Golden Jacket : vous détenez les ${n} certifications AWS actives requises. AWS attribue la veste sur demande, pas automatiquement.`,
       gNo: (h, n, l) => `Golden Jacket : ${h} certifications actives sur les ${n} requises. Il manque : ${l}.`,
-      gNote: (d) => `Liste vérifiée le ${d}, examens bêta exclus ; AWS peut la modifier.`
+      gNote: (d) => `Liste vérifiée le ${d}, hors examens bêta ou en cours de retrait ; AWS peut la modifier.`
     },
     html: {
       secInsights: "Insights", insightsH: "Suggestions pour les prochains mois", insightsP: "Calculées dans votre navigateur à partir des données du portail. Ce sont des suggestions, pas des exigences d'AWS.",
