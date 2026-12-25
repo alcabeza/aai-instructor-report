@@ -71,6 +71,53 @@
   const plural = (n, one, many) => (n === 1 ? one : many);
   const P = (n, k) => plural(n, T[k][0], T[k][1]);
 
+  // ---------- Insights and Golden Jacket (rules in insights.js) ----------
+  const goldenNow = () => window.AAI_INSIGHTS.golden(DATA.certifications, Date.now());
+  function jacketIcon() {
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true');
+    [['body', 'M8.5 2.5 3.5 5 1.5 18.5 5.5 19.2 6.5 12V21.5H17.5V12L18.5 19.2 22.5 18.5 20.5 5 15.5 2.5 12 9Z'],
+      ['line', 'M12 9V21.5M8.5 2.5 7.5 7 12 9 16.5 7 15.5 2.5M8.8 16H10.2M13.8 16H15.2']].forEach(([c, d]) => {
+      const path = document.createElementNS(NS, 'path'); path.setAttribute('d', d); path.setAttribute('class', c); svg.appendChild(path);
+    });
+    return svg;
+  }
+  const listText = (items, max = 3) => items.slice(0, max).join(', ') + (items.length > max ? ' ' + T.ins.more(items.length - max) : '');
+
+  function insightText(i) {
+    const I = T.ins, thr = fDec2(CSAT_THRESHOLD);
+    switch (i.key) {
+      case 'certExpired': return I.certExpired(listText(i.items.map((c) => c.name)));
+      case 'certSoon': return I.certSoon(listText(i.items.map((c) => (c.days === 1 ? I.dl1(c) : I.dl(c)))));
+      case 'csatLow': return I.csatLow(fDec2(i.csat), thr);
+      case 'csatNear': return I.csatNear(fDec2(i.csat), thr);
+      case 'csatDown': return I.csatDown(fDec2(i.csat), fDec2(i.prev));
+      case 'courseLow': return I.courseLow(thr, listText(i.items.map((c) => I.ci(shortName(c.course), fDec2(c.csat), c.n))));
+      case 'rateLow': return I.rateLow(fInt(i.rate), fInt(i.target));
+      case 'never': return I.never(listText(i.items.map((c) => shortName(c.course))));
+      case 'stale': return I.stale(listText(i.items.map((c) => shortName(c.course))));
+      case 'badge': return I.badge(i.name, listText(i.left));
+      case 'golden': return I.golden(listText(i.missing));
+      default: return '';
+    }
+  }
+
+  function renderInsights() {
+    const box = $('insights'); box.replaceChildren();
+    const list = window.AAI_INSIGHTS.build(DATA, Date.now());
+    if (!list.some((i) => i.level !== 'idea')) box.appendChild(el('li', 'aai-insight', T.ins.none));
+    list.forEach((i) => {
+      const li = el('li', 'aai-insight');
+      li.append(el('span', 'aai-level is-' + i.level, T.ins[i.level]), el('span', null, insightText(i)));
+      box.appendChild(li);
+    });
+    const g = goldenNow();
+    $('golden').textContent = (DATA.certifications || []).length
+      ? (g.complete ? T.ins.gYes(g.total) : T.ins.gNo(g.held, g.total, listText(g.missing, 12))) + ' ' + T.ins.gNote(fDate(g.listDate)) : '';
+    $('golden').classList.toggle('is-complete', g.complete);
+  }
+
   // ---------- Header ----------
   function renderHeader() {
     const p = DATA.profile || {};
@@ -79,6 +126,12 @@
     $('role').textContent = [T.role, provider, [p.geo, p.region].filter(Boolean).join(' / ')].filter(Boolean).join(' · ');
     const tags = $('tags'); tags.replaceChildren();
     Object.entries(p.statuses || {}).filter(([, on]) => on).forEach(([k]) => tags.appendChild(el('span', 'aai-tag is-star', '★ ' + k)));
+    if (goldenNow().complete) {
+      const g = el('span', 'aai-tag is-golden');
+      g.title = T.ins.gTag;
+      g.append(jacketIcon(), 'Golden Jacket');
+      tags.appendChild(g);
+    }
     if (p.authorized) tags.appendChild(el('span', 'aai-tag', T.authorized));
     if (p.type) tags.appendChild(el('span', 'aai-tag', p.type));
     const badges = ((DATA.progress || {}).badges || []).filter((b) => b.done).map((b) => b.name.replace(/ Badge$/i, ''));
@@ -361,6 +414,7 @@
     sel.addEventListener('change', () => { YEAR = +sel.value; setTitle(); render(); });
     setTitle();
     renderHeader();
+    renderInsights();
     render();
     let t = null;
     window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(drawCharts, 150); });

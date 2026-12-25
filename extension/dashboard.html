@@ -38,6 +38,13 @@
     <p class="aai-section" id="kpi-title"></p>
     <div class="aai-grid" id="kpis"></div>
 
+    <p class="aai-section" data-i="secInsights">Insights</p>
+    <section class="aai-card">
+      <h2 data-i="insightsH">Suggestions for the coming months</h2>
+      <p class="aai-sub" data-i="insightsP">Worked out in your browser from the portal data. These are suggestions, not AWS requirements.</p>
+      <ul class="aai-insights" id="insights"></ul>
+    </section>
+
     <p class="aai-section" data-i="secActivity">Activity and satisfaction</p>
     <div class="aai-two">
       <section class="aai-card">
@@ -76,6 +83,7 @@
             <tbody id="certs"></tbody>
           </table>
         </div>
+        <p class="aai-golden" id="golden"></p>
       </section>
       <section class="aai-card">
         <h2 data-i="badgesH">AI learning path</h2>
@@ -101,6 +109,7 @@
 </div>
 <script src="d3.min.js"></script>
 <script src="i18n.js"></script>
+<script src="insights.js"></script>
 <script src="dashboard.js"></script>
 </body>
 </html>
