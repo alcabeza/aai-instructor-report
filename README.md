@@ -48,7 +48,7 @@ The report has a year selector, **Print / PDF** and **Export data (JSON)**.
 
 **Microsoft Edge:** install from [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/aai-instructor-report/nknbnhheghkhicokfkgcehifdgoedagl).
 
-**Firefox:** open the signed `.xpi` from the [latest release](../../releases/latest) in Firefox.
+**Firefox:** install from [Firefox Browser Add-ons](https://addons.mozilla.org/addon/aai-instructor-report/).
 
 **Windows:** download `AAI-Report-Installer-vX.Y.Z.zip` from the [Releases](../../releases) page (or build it, see below), unzip it, run `Installer.bat`, then follow the three clicks it shows.
 

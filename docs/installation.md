@@ -8,10 +8,10 @@ The extension works in every Chromium-based browser (Google Chrome, Microsoft Ed
 | Microsoft Edge (Windows, macOS, Linux) | [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/aai-instructor-report/nknbnhheghkhicokfkgcehifdgoedagl) | **Get**, then **Add extension** (see [Microsoft Edge](#microsoft-edge)) |
 | Manual install: Chrome, Brave, Opera, Vivaldi (Windows) | `AAI-Report-Installer-vX.Y.Z.zip` | Windows installer, then *Load unpacked* |
 | Manual install: Chrome, Brave, Opera, Vivaldi (macOS, Linux) | `aai-instructor-report-extension-vX.Y.Z.zip` | *Load unpacked* (manual install) |
-| Firefox (Windows, macOS, Linux) | the signed `.xpi` file attached to the [latest release](https://github.com/alcabeza/aai-instructor-report/releases/latest) | open it in Firefox, then **Add** (see [Firefox](#firefox)) |
+| Firefox (Windows, macOS, Linux) | [Firefox Browser Add-ons](https://addons.mozilla.org/addon/aai-instructor-report/) | **Add to Firefox**, then **Add** (see [Firefox](#firefox)) |
 | Safari (macOS) | not available yet | see [Safari](#safari) |
 
-Except from the Chrome and Edge stores and in Firefox (signed file), the extension is installed as an *unpacked extension*, which requires **Developer mode**. The extensions page is `chrome://extensions`, `edge://extensions`, `brave://extensions`, `opera://extensions` or `vivaldi://extensions` depending on the browser; the steps below say `chrome://extensions`.
+Except from the Chrome, Edge and Firefox stores, the extension is installed as an *unpacked extension*, which requires **Developer mode**. The extensions page is `chrome://extensions`, `edge://extensions`, `brave://extensions`, `opera://extensions` or `vivaldi://extensions` depending on the browser; the steps below say `chrome://extensions`.
 
 > Since Chrome 137, branded Chrome builds ignore the `--load-extension` command-line flag. A script therefore cannot install an unpacked extension silently: the **Load unpacked** click is always manual. The Windows installer automates everything else.
 
@@ -71,11 +71,14 @@ No Developer mode is needed, and Edge installs updates automatically. If you ins
 
 ## Firefox
 
-Firefox only installs extensions signed by Mozilla. The extension is signed by Mozilla as an *unlisted* add-on (self-distribution, free): it does not appear in searches on addons.mozilla.org, and is distributed as a signed `.xpi` file attached to each release (Firefox 140 or later).
+The extension is published on Firefox Browser Add-ons, the Mozilla store (Firefox 140 or later).
 
-1. Open the [latest release](https://github.com/alcabeza/aai-instructor-report/releases/latest) **in Firefox** and click the `.xpi` file.
-2. Firefox asks whether to add *AAI Instructor Report*: click **Add**. If Firefox downloads the file instead, open the downloaded `.xpi` with Firefox (or drag it onto a Firefox window).
-3. The add-on is permanent. To update it, install the `.xpi` of the new release the same way.
+1. Open [AAI Instructor Report on Firefox Browser Add-ons](https://addons.mozilla.org/addon/aai-instructor-report/) **in Firefox**.
+2. Click **Add to Firefox**, then **Add**.
+
+Firefox installs updates automatically. If you installed an earlier version from a signed `.xpi` file, install the extension once from this page.
+
+The signed `.xpi` file is still attached to each [release](https://github.com/alcabeza/aai-instructor-report/releases/latest) for machines that cannot reach the store: open it in Firefox, then click **Add**.
 
 For maintainers: the `aai-instructor-report-firefox-vX.Y.Z.zip` package is the same code with a manifest adapted to Firefox. It is uploaded to addons.mozilla.org, which signs it automatically and returns the `.xpi` to attach to the release. To test without signing, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…** and select `manifest.json` in the unzipped folder; the add-on is removed when Firefox closes.
 
