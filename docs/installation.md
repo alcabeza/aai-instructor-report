@@ -62,7 +62,7 @@ The extension ID stays the same as long as the folder path does not change, so t
 
 ## Microsoft Edge
 
-The extension is published on Microsoft Edge Add-ons as a hidden listing: it does not appear in store searches and is reached by its link.
+The extension is published on Microsoft Edge Add-ons, the Microsoft store. You can also find it there by searching for *AAI Instructor Report*.
 
 1. Open [AAI Instructor Report on Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/aai-instructor-report/nknbnhheghkhicokfkgcehifdgoedagl) **in Edge**.
 2. Click **Get**, then **Add extension**.
